@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Gravino v2 — Corporate B2B Design Tokens
+   Brand System: Cobalt Blue (Primary) · Iris Purple (Craft) · Mineral Jade (Accent)
+   Typography: Switzer (Display) + IBM Plex Sans (Body / Executive UI)
+   ========================================================================== */
+
+:root {
+  /* Neutrals & Atmospheric Base */
+  --bg-canvas: #e4ecf5;
+  --bg-surface: #dce5f1;
+  --bg-elevated: #f6f8fc;
+
+  --ink-primary: #0d1017;
+  --ink-secondary: #1b202b;
+  --ink-muted: #2f3747;
+  --ink-subtle: #555f73;
+
+  --line-hairline: rgba(13, 16, 23, 0.14);
+  --line-strong: rgba(13, 16, 23, 0.88);
+
+  /* Gravino Brand Palette — 70 / 20 / 8 / 2 Hierarchy */
+  --brand-blue: #254ce8;       /* 20% Primary — Boardroom rigor & trust */
+  --brand-blue-deep: #1a34a8;
+  --brand-purple: #8b52ff;     /* 8% Secondary — Creative craft & identity */
+  --brand-purple-soft: #b56bff;
+  --brand-green: #0f947a;      /* 2% Precision accent — Growth, ESG & live status */
+  --brand-green-mist: #6ec8b8;
+
+  /* Typography */
+  --font-display: 'Switzer', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & Spacing */
+  --gutter: clamp(24px, 3.6vw, 56px);
+  --header-top: clamp(16px, 2.0vw, 28px);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(37, 76, 232, 0.16);
+  color: var(--ink-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}

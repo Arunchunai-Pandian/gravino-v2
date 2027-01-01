@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What We Cover | Services | Gravino</title>
+  <meta
+    name="description"
+    content="Business Communication, Brand Identity, Marketing &amp; Growth, and Experience &amp; Engagement: four capabilities from one embedded senior team."
+  />
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=switzer@200,300,400,500,600,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/hero.css" />
+  <link rel="stylesheet" href="../styles/sections.css" />
+  <link rel="stylesheet" href="../styles/inner.css" />
+  <link rel="stylesheet" href="../styles/services-page.css?v=20270101j" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body class="services-page inner-page">
+  <header class="site-header" id="siteHeader">
+    <a href="../" class="brand-lockup" aria-label="Gravino — Home">
+      <img src="../assets/logo.png" alt="Gravino" class="brand-logo" width="126" height="36" />
+    </a>
+
+    <div class="header-right">
+      <a href="../contact/" class="cta-pill">
+        <span>Start a project</span>
+        <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <nav class="nav-stacked" aria-label="Primary navigation">
+        <a href="../why-gravino/">Why Gravino</a>
+        <a href="./" class="is-active">Services</a>
+        <a href="../portfolio/">Portfolio</a>
+        <a href="../contact/">Contact</a>
+      </nav>
+
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="../why-gravino/">Why Gravino</a>
+    <a href="./">Services</a>
+    <a href="../portfolio/">Portfolio</a>
+    <a href="../contact/">Contact</a>
+    <a href="../contact/" class="cta-pill drawer-cta">
+      <span>Start a project</span>
+      <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
+
+  <!-- Right-Edge Full-Page Scroll Rail -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scrollRailFill"></div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         SECTION 1: FULL-SCREEN LOUVERED GLASS HERO + PLANET & 4 PASTEL MOONS
+         ==================================================================== -->
+    <section class="srv-section srv-hero" id="servicesHero" aria-label="What We Cover">
+      <!-- Interactive Horizontal Louvered Glass Background -->
+      <canvas class="srv-hero-bg-canvas" id="servicesHeroBgCanvas" aria-hidden="true"></canvas>
+
+      <!-- Hero Editorial Typography (z-index: 8) -->
+      <div class="srv-hero-inner">
+        <span class="srv-hero-eyebrow">What We Cover</span>
+        <h1 class="srv-hero-title">
+          Four capabilities,<br />
+          <strong>one embedded partner.</strong>
+        </h1>
+        <p class="srv-hero-lead">
+          The same senior team across every format, so nothing is lost between the board
+          deck, the annual report, the brand system and the launch campaign.
+        </p>
+      </div>
+
+      <!-- Homepage Hero Frosted Glass Planet + 4 Ring-Free Pastel Moons on Right (z-index: 14) -->
+      <canvas class="srv-planet-canvas" id="servicesPlanetCanvas" aria-hidden="true"></canvas>
+
+      <div class="srv-hero-bottom">
+        <button type="button" class="scroll-cue" data-jump="cap-0" aria-label="Scroll to Business Communication">
+          <span class="scroll-cue-circle" aria-hidden="true">&darr;</span>
+          <span>Scroll to explore</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: ONE STATIC 100vh CAPABILITIES STAGE (ONLY TEXT MOVES 01 -> 04)
+         ==================================================================== -->
+    <section class="srv-cap-track" id="capabilities" aria-label="Four capabilities">
+      <div class="srv-cap-sticky">
+        <div class="srv-cap-grid">
+          <!-- Static Pure White Left Frame -->
+          <div class="srv-cap-left">
+            <!-- Top Interactive Capability Stepper (01 02 03 04) -->
+            <div class="srv-cap-stepper" role="tablist" aria-label="Capabilities">
+              <button type="button" class="srv-step-btn is-active" data-cap-btn="0" role="tab" aria-selected="true">01</button>
+              <button type="button" class="srv-step-btn" data-cap-btn="1" role="tab" aria-selected="false">02</button>
+              <button type="button" class="srv-step-btn" data-cap-btn="2" role="tab" aria-selected="false">03</button>
+              <button type="button" class="srv-step-btn" data-cap-btn="3" role="tab" aria-selected="false">04</button>
+              <span class="srv-step-divider" aria-hidden="true"></span>
+              <span class="srv-step-label" id="srvStepLabel">Capability 01 of 04</span>
+            </div>
+
+            <!-- Transitioning Text-Only Panels (Static Frame, Only Text Moves Up!) -->
+            <div class="srv-cap-panels">
+              <!-- Panel 01: Business Communication -->
+              <div class="srv-cap-panel is-active" data-cap-panel="0" id="business-communication">
+                <ul class="srv-simple-list">
+                  <li class="srv-simple-item"><h3>Investor &amp; pitch decks</h3><p>Built for the hardest question in the room.</p></li>
+                  <li class="srv-simple-item"><h3>Board presentations</h3><p>Clear enough to decide on.</p></li>
+                  <li class="srv-simple-item"><h3>Annual reports</h3><p>A year of results, made readable.</p></li>
+                  <li class="srv-simple-item"><h3>Whitepapers &amp; briefs</h3><p>Papers a busy reader finishes.</p></li>
+                  <li class="srv-simple-item"><h3>Newsletters &amp; internal comms</h3><p>One story, told inside the company.</p></li>
+                  <li class="srv-simple-item"><h3>Data &amp; infographics</h3><p>The insight, impossible to miss.</p></li>
+                  <li class="srv-simple-item"><h3>IPO &amp; roadshow decks</h3><p>The story a listing has to tell.</p></li>
+                  <li class="srv-simple-item"><h3>Keynotes &amp; speeches</h3><p>The talk, the slides and the stage.</p></li>
+                  <li class="srv-simple-item"><h3>Sustainability &amp; ESG</h3><p>Disclosure turned into credibility.</p></li>
+                  <li class="srv-simple-item"><h3>Stakeholder reports</h3><p>For investors, partners and staff.</p></li>
+                  <li class="srv-simple-item"><h3>Case studies</h3><p>Proof, told as a story.</p></li>
+                  <li class="srv-simple-item"><h3>Research synthesis</h3><p>Findings grasped in seconds.</p></li>
+                </ul>
+
+                <div class="srv-cap-foot">
+                  <p class="srv-cap-summary">
+                    The decks, reports and documents your business is judged by—built for boards,
+                    investors, regulators and senior stakeholders.
+                  </p>
+                  <a href="../contact/" class="cta-pill">
+                    <span>Discuss a deck or report</span>
+                    <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Panel 02: Brand Identity -->
+              <div class="srv-cap-panel is-below" data-cap-panel="1" id="brand-identity">
+                <ul class="srv-simple-list">
+                  <li class="srv-simple-item"><h3>Strategy &amp; positioning</h3><p>The place you own in the market.</p></li>
+                  <li class="srv-simple-item"><h3>Naming</h3><p>Names that are easy to say and own.</p></li>
+                  <li class="srv-simple-item"><h3>Logo &amp; identity</h3><p>A system, not just a mark.</p></li>
+                  <li class="srv-simple-item"><h3>Brand guidelines</h3><p>So it holds without us in the room.</p></li>
+                  <li class="srv-simple-item"><h3>Presentation templates</h3><p>Every deck on-brand, by default.</p></li>
+                  <li class="srv-simple-item"><h3>Stationery &amp; collateral</h3><p>The brand in people’s hands.</p></li>
+                  <li class="srv-simple-item"><h3>Brand architecture</h3><p>How the company and its brands relate.</p></li>
+                  <li class="srv-simple-item"><h3>Messaging &amp; taglines</h3><p>What you say, and how you say it.</p></li>
+                  <li class="srv-simple-item"><h3>Rebranding</h3><p>A new identity, keeping what works.</p></li>
+                  <li class="srv-simple-item"><h3>Asset libraries</h3><p>Logos, images and files in one place.</p></li>
+                  <li class="srv-simple-item"><h3>Brand compliance tools</h3><p>Checks that keep every file on-brand.</p></li>
+                  <li class="srv-simple-item"><h3>Merchandise</h3><p>The brand people take home.</p></li>
+                </ul>
+
+                <div class="srv-cap-foot">
+                  <p class="srv-cap-summary">
+                    How your business is recognised, wherever people meet it—structured into a
+                    coherent system that holds without us in the room.
+                  </p>
+                  <a href="../portfolio/" class="cta-pill">
+                    <span>Explore brand work</span>
+                    <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Panel 03: Marketing & Growth -->
+              <div class="srv-cap-panel is-below" data-cap-panel="2" id="marketing-growth">
+                <ul class="srv-simple-list">
+                  <li class="srv-simple-item"><h3>Launch campaigns</h3><p>A product or brand, taken to market.</p></li>
+                  <li class="srv-simple-item"><h3>Social content</h3><p>Always on, always on-brand.</p></li>
+                  <li class="srv-simple-item"><h3>Ad creative</h3><p>Made for conversion, not impressions.</p></li>
+                  <li class="srv-simple-item"><h3>Websites</h3><p>Designed and built.</p></li>
+                  <li class="srv-simple-item"><h3>Sales collateral</h3><p>Decks and one-pagers that close.</p></li>
+                  <li class="srv-simple-item"><h3>Awareness campaigns</h3><p>Public and social impact work.</p></li>
+                  <li class="srv-simple-item"><h3>Go-to-market kits</h3><p>Everything sales needs on day one.</p></li>
+                  <li class="srv-simple-item"><h3>Campaign playbooks</h3><p>So every team runs it the same way.</p></li>
+                  <li class="srv-simple-item"><h3>Campaign motion</h3><p>Short video for feeds and screens.</p></li>
+                  <li class="srv-simple-item"><h3>Art direction</h3><p>An image style the brand can own.</p></li>
+                  <li class="srv-simple-item"><h3>Service menus</h3><p>What you offer, easy to choose from.</p></li>
+                  <li class="srv-simple-item"><h3>Community outreach</h3><p>Programmes that reach people directly.</p></li>
+                </ul>
+
+                <div class="srv-cap-foot">
+                  <p class="srv-cap-summary">
+                    The work that takes your story to market, and keeps it there—built to convert
+                    and align sales with marketing from day one.
+                  </p>
+                  <a href="../contact/" class="cta-pill">
+                    <span>Plan a launch</span>
+                    <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Panel 04: Experience & Engagement -->
+              <div class="srv-cap-panel is-below" data-cap-panel="3" id="experience-engagement">
+                <ul class="srv-simple-list">
+                  <li class="srv-simple-item"><h3>Launch &amp; brand films</h3><p>For when the market needs to feel something.</p></li>
+                  <li class="srv-simple-item"><h3>3D &amp; product visuals</h3><p>Products shown before they exist.</p></li>
+                  <li class="srv-simple-item"><h3>UX/UI &amp; product</h3><p>Interfaces that feel effortless.</p></li>
+                  <li class="srv-simple-item"><h3>Exhibition booths</h3><p>Stands that stop people walking past.</p></li>
+                  <li class="srv-simple-item"><h3>Wayfinding &amp; signage</h3><p>People find their way, on-brand.</p></li>
+                  <li class="srv-simple-item"><h3>Packaging</h3><p>As considered in hand as on screen.</p></li>
+                  <li class="srv-simple-item"><h3>Explainer videos</h3><p>A complex idea, in two minutes.</p></li>
+                  <li class="srv-simple-item"><h3>Motion graphics</h3><p>2D motion for screens and stages.</p></li>
+                  <li class="srv-simple-item"><h3>Experiential activations</h3><p>Moments people step into.</p></li>
+                  <li class="srv-simple-item"><h3>Event &amp; stage design</h3><p>The stage, the screens, the room.</p></li>
+                  <li class="srv-simple-item"><h3>Environmental branding</h3><p>Your brand on the walls of your space.</p></li>
+                  <li class="srv-simple-item"><h3>Print</h3><p>Right on paper, not just on screen.</p></li>
+                </ul>
+
+                <div class="srv-cap-foot">
+                  <p class="srv-cap-summary">
+                    Where your brand moves, responds and fills a room—from flagship films and 3D
+                    product visuals to exhibitions, packaging and spaces.
+                  </p>
+                  <a href="../contact/" class="cta-pill">
+                    <span>Start a brief</span>
+                    <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Completely STATIC Right Hero Louvered Glass Panel (Never Moves!) -->
+          <div class="srv-cap-right" aria-hidden="true"></div>
+
+          <!-- Seam-Overlapping Bold Heading Stack (Only Text Moves Up Smoothly!) -->
+          <div class="srv-seam-stack" aria-hidden="true">
+            <div class="srv-seam-item is-active" data-seam-index="0">
+              <h2 class="srv-seam-title">business<br />communication</h2>
+            </div>
+            <div class="srv-seam-item is-below" data-seam-index="1">
+              <h2 class="srv-seam-title">brand<br />identity</h2>
+            </div>
+            <div class="srv-seam-item is-below" data-seam-index="2">
+              <h2 class="srv-seam-title">marketing<br />&amp; growth</h2>
+            </div>
+            <div class="srv-seam-item is-below" data-seam-index="3">
+              <h2 class="srv-seam-title">experience<br />&amp; engagement</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: CLOSING CTA + FOOTER
+         ==================================================================== -->
+    <div class="srv-section srv-closing" id="servicesContact">
+      <section class="contact-section" aria-label="Start a project">
+        <div class="contact-inner">
+          <div class="cta-grid">
+            <div>
+              <span class="cta-eyebrow">Start a project</span>
+              <h2 class="cta-heading">
+                Tell us what you are
+                <span class="cta-heading-accent">working on.</span>
+              </h2>
+            </div>
+            <div class="cta-right">
+              <p class="cta-copy">
+                A defined project when the scope is clear, or a retainer when the work is continuous.
+                A senior member of our team replies within a working day.
+              </p>
+              <div class="cta-actions">
+                <a href="../contact/" class="cta-primary-btn">
+                  <span>Start a project</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+                <a href="mailto:create@gravino.in" class="cta-email-link">create@gravino.in</a>
+              </div>
+              <p class="cta-assurances">
+                Confidential &nbsp;&middot;&nbsp; NDA available &nbsp;&middot;&nbsp; Copyright transfers to you
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer" aria-label="Footer">
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div>
+              <img src="../assets/logo.png" alt="Gravino" class="footer-brand-logo" width="108" height="30" />
+              <p class="footer-tagline">Where Balance Meets Value</p>
+              <p class="footer-desc">
+                Your embedded partner for business communication, brand identity,
+                marketing and experience.
+              </p>
+            </div>
+            <div>
+              <h3 class="footer-col-title">Pages</h3>
+              <ul class="footer-links">
+                <li><a href="./">What we cover</a></li>
+                <li><a href="../why-gravino/">Why Gravino</a></li>
+                <li><a href="../portfolio/">Portfolio</a></li>
+                <li><a href="../contact/">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="footer-col-title">Contact</h3>
+              <ul class="footer-links">
+                <li><a href="mailto:create@gravino.in">create@gravino.in</a></li>
+                <li>Chennai, India</li>
+                <li>US &middot; Europe &middot; Gulf &middot; India</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="footer-col-title">Legal</h3>
+              <ul class="footer-links">
+                <li><a href="../privacy/">Privacy Policy</a></li>
+                <li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+                <li><a href="mailto:create@gravino.in?subject=Website%20Issue">Report an issue</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>&copy; 2026 Gravino. All rights reserved.</span>
+            <span>Embedded Business Communications Partner</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module" src="../scripts/services-page.js"></script>
+</body>
+</html>

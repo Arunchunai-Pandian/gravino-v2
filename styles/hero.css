@@ -1,0 +1,759 @@
+/* ==========================================================================
+   Gravino v2 — Hero Section & Pinned Scroll Stage
+   ========================================================================== */
+
+/* Static fallback gradient behind Three.js background canvas */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 62% at 10% 8%, rgba(190, 174, 235, 0.85) 0%, transparent 65%),
+    radial-gradient(68% 68% at 10% 76%, rgba(118, 178, 228, 0.82) 0%, transparent 68%),
+    radial-gradient(58% 58% at 92% 86%, rgba(186, 168, 235, 0.82) 0%, transparent 65%),
+    radial-gradient(58% 58% at 88% 18%, rgba(145, 212, 204, 0.75) 0%, transparent 64%),
+    #e4ecf5;
+}
+
+/* Interactive Three.js Atmospheric Background Canvas */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+/* Real-time Frosted Glass Backdrop Blur Disc (sits above hero & services cards, below 3D sphere) */
+.planet-glass-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  z-index: 24;
+  pointer-events: none;
+  backdrop-filter: blur(16px) saturate(1.22) brightness(1.03);
+  -webkit-backdrop-filter: blur(16px) saturate(1.22) brightness(1.03);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(242, 246, 255, 0.08) 72%, rgba(255, 255, 255, 0) 100%);
+  -webkit-mask-image: radial-gradient(circle, #000 76%, rgba(0, 0, 0, 0.72) 91%, transparent 100%);
+  mask-image: radial-gradient(circle, #000 76%, rgba(0, 0, 0, 0.72) 91%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.85s var(--ease-editorial);
+  will-change: transform, width, height;
+}
+
+body.is-ready .planet-glass-blur {
+  opacity: 1;
+}
+
+/* Fixed Full-Viewport 3D Glass Planet Stage — floats above hero type & overlaps Section 2 card corner */
+#planet-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 25;
+  pointer-events: none;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.85s var(--ease-editorial);
+}
+
+body.is-ready #planet-canvas {
+  opacity: 1;
+}
+
+/* Synchronous measurement helper: strips reveal transforms cleanly for 1 layout read */
+body.is-measuring .reveal-line {
+  transition: none !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   Header — Top-left Logo + Tagline | Top-right CTA Pill + Stacked Nav
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: var(--header-top) var(--gutter) 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+  transition: background-color 0.45s var(--ease-editorial), backdrop-filter 0.45s var(--ease-editorial);
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+/* Brand Lockup */
+.brand-lockup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  transition: opacity 0.3s ease;
+}
+
+.brand-lockup:hover {
+  opacity: 0.78;
+}
+
+.brand-logo {
+  display: block;
+  height: clamp(33px, 3.05vw, 45px);
+  width: auto;
+  /* Official logo.png is white-on-transparent; brightness(0) renders crisp executive black */
+  filter: brightness(0);
+  user-select: none;
+}
+
+.brand-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(10.5px, 0.8vw, 12px);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  color: var(--ink-secondary);
+  line-height: 1;
+  padding-left: 1px;
+}
+
+/* Right Header Cluster */
+.header-right {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(28px, 4.4vw, 72px);
+}
+
+/* CTA — Clean editorial text with a crisp bottom hairline (no dated pill box) */
+.cta-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0 7px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  border-bottom: 1px solid rgba(13, 16, 23, 0.72);
+  transition: color 0.3s var(--ease-editorial), border-color 0.3s var(--ease-editorial);
+}
+
+.cta-pill::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-purple));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-editorial);
+}
+
+.cta-pill .cta-arrow {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.cta-pill:hover {
+  color: var(--brand-blue);
+  border-bottom-color: transparent;
+}
+
+.cta-pill:hover::after {
+  transform: scaleX(1);
+}
+
+.cta-pill:hover .cta-arrow {
+  transform: translate(2.5px, -2.5px);
+}
+
+/* Vertically Stacked Minimal Navigation (compact so it never crowds section content) */
+.nav-stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding-top: 1px;
+}
+
+.nav-stacked a {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.24;
+  color: var(--ink-secondary);
+  transition: color 0.25s ease;
+}
+
+.nav-stacked a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--ink-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.nav-stacked a:hover {
+  color: var(--ink-primary);
+}
+
+.nav-stacked a:hover::after,
+.nav-stacked a.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-stacked a.is-active {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+/* Mobile Menu Button (hidden on desktop) */
+.mobile-menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-hairline);
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(250, 249, 247, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: var(--ink-primary);
+  transition: transform 0.3s var(--ease-editorial), opacity 0.2s ease;
+}
+
+.mobile-menu-toggle[aria-expanded='true'] span:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.mobile-menu-toggle[aria-expanded='true'] span:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+body.drawer-open .site-header .cta-pill {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(250, 249, 247, 0.97);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 96px var(--gutter) 48px;
+  gap: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s var(--ease-editorial), visibility 0.35s ease;
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer a {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.mobile-drawer .drawer-cta {
+  margin-top: 16px;
+  align-self: flex-start;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   Scroll Runway — Pinned Oryzo-Style Choreography Stage
+   ========================================================================== */
+
+.hero-runway {
+  position: relative;
+  /* Tightened executive runway (~240vh) synced cleanly with Lenis inertia */
+  height: 240vh;
+  z-index: 10;
+}
+
+.hero-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Beat 1 — Hero Architectural Typography Lockup (Exact Match to Mockup)
+   ========================================================================== */
+
+.hero-lockup {
+  position: relative;
+  z-index: 12;
+  width: 100%;
+  max-width: 1680px;
+  padding: clamp(86px, 9vh, 118px) clamp(12px, 1.3vw, 22px) clamp(48px, 6vh, 72px) clamp(26px, 4.0vw, 64px);
+  will-change: transform, opacity, filter;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  color: var(--ink-primary);
+  text-transform: uppercase;
+  font-feature-settings: 'ss01' 1, 'cv01' 1;
+  display: flex;
+  flex-direction: column;
+  /* Master display scale — COMMUNICATIONS scaled boldly nearly edge-to-edge */
+  --hero-size: clamp(36px, 9.0vw, 138px);
+}
+
+/* Row 1: Y [2.32x Glass Planet — zero overlap on Y/U] UR */
+.hero-row-top {
+  display: flex;
+  align-items: center;
+  padding-left: 10.4%;
+  font-size: calc(var(--hero-size) * 1.12);
+  font-weight: 200;
+  line-height: 0.94;
+  letter-spacing: 0.015em;
+  margin-bottom: clamp(2px, 0.45vw, 8px);
+}
+
+.hero-row-top .glyph-y,
+.hero-row-top .glyph-ur {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Generous horizontal slot so the larger ~2.15x planet sits cleanly between Y and U
+   with zero overlap on Y/U, while overlapping downward onto COMMUNICATIONS */
+.orb-slot {
+  display: inline-block;
+  width: 1.82em;
+  height: 0.78em;
+  margin: 0 0.03em;
+  position: relative;
+  vertical-align: middle;
+  transform: translateY(-0.015em);
+  flex-shrink: 0;
+}
+
+/* Fallback subtle raster image only shown if WebGL is unavailable */
+.orb-slot-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+html.no-webgl .orb-slot-fallback {
+  display: block;
+}
+
+/* Row 2: COMMUNICATIONS (Larger monumental full-width spine shifted gently right) */
+.hero-row-mid {
+  font-size: clamp(34px, 9.35vw, 152px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.036em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+/* Row 3: PARTNER + Tucked Executive Subhead Pocket */
+.hero-row-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(20px, 3.2vw, 48px);
+  padding-left: 12.2%;
+  margin-top: clamp(2px, 0.4vw, 8px);
+}
+
+.hero-row-bottom .word-partner {
+  font-size: calc(var(--hero-size) * 1.12);
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+  will-change: transform, opacity;
+}
+
+.hero-subhead {
+  font-family: var(--font-body);
+  font-size: clamp(12.5px, 0.94vw, 14px);
+  font-weight: 400;
+  line-height: 1.56;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--ink-secondary);
+  max-width: 35ch;
+  padding-top: 0.12em;
+  will-change: transform, opacity;
+}
+
+/* Subtle Intro Reveal Animation */
+.reveal-line {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.95s var(--ease-editorial), transform 1.05s var(--ease-editorial);
+}
+
+body.is-ready .reveal-line {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.is-ready .reveal-delay-1 { transition-delay: 0.08s; }
+body.is-ready .reveal-delay-2 { transition-delay: 0.18s; }
+body.is-ready .reveal-delay-3 { transition-delay: 0.28s; }
+body.is-ready .reveal-delay-4 { transition-delay: 0.40s; }
+
+/* ==========================================================================
+   Bottom Edge Metadata & Scroll Cue (Quiet Swiss Precision)
+   ========================================================================== */
+
+.hero-footer-bar {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(20px, 2.8vh, 34px);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.hero-markets {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-markets .dot-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ink-subtle);
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.scroll-cue-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px dashed rgba(12, 13, 16, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--ink-primary);
+  animation: cue-bob 2.2s var(--ease-editorial) infinite;
+}
+
+@keyframes cue-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+/* ==========================================================================
+   Beat 2 — Scroll-Zoomed Transition Preview (Oryzo-style Pinned Reveal)
+   ========================================================================== */
+
+.orbit-stage-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: 1fr minmax(360px, 44vw) 1fr;
+  align-items: center;
+  padding: 0 var(--gutter);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.orbit-col-left {
+  align-self: center;
+  padding-right: clamp(16px, 2.5vw, 40px);
+}
+
+.orbit-eyebrow {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.orbit-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1.5px;
+  background: var(--brand-green);
+}
+
+.orbit-heading {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.85vw, 42px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  max-width: 15ch;
+  margin-bottom: 18px;
+}
+
+.orbit-heading-accent {
+  display: block;
+  background: linear-gradient(95deg, var(--brand-purple) 0%, var(--brand-blue) 68%, var(--brand-green) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.orbit-col-right {
+  grid-column: 3;
+  align-self: center;
+  padding-left: clamp(16px, 2.5vw, 40px);
+  width: 100%;
+  max-width: 340px;
+  justify-self: end;
+}
+
+.orbit-body {
+  font-family: var(--font-body);
+  font-size: clamp(13.5px, 1.02vw, 15px);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 36ch;
+  margin-bottom: 0;
+}
+
+/* Clean 4-line executive capability list (no boxes or visual clutter) */
+.capability-lines {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.capability-lines li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(13, 16, 23, 0.14);
+}
+
+.capability-lines li:first-child {
+  border-top: 1px solid rgba(13, 16, 23, 0.14);
+}
+
+.cap-idx {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--brand-blue);
+  flex-shrink: 0;
+}
+
+.capability-lines li:nth-child(2) .cap-idx { color: var(--brand-purple); }
+.capability-lines li:nth-child(3) .cap-idx { color: var(--brand-green); }
+.capability-lines li:nth-child(4) .cap-idx { color: var(--ink-muted); }
+
+.cap-name {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.45vw, 22px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+/* Subtle Vertical Scroll Progress Rail (Right Edge, Oryzo-inspired) */
+.scroll-rail {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 88px;
+  background: rgba(12, 13, 16, 0.1);
+  border-radius: 2px;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-rail-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--ink-primary);
+  transform-origin: top center;
+  transform: scaleY(0.05);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero-headline {
+    --hero-size: clamp(32px, 8.6vw, 92px);
+  }
+
+  .hero-row-top {
+    padding-left: 11%;
+  }
+
+  .hero-row-bottom {
+    padding-left: 6%;
+  }
+
+  .orbit-stage-copy {
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    padding: 108px var(--gutter) 54px;
+  }
+
+  .orbit-col-left,
+  .orbit-col-right {
+    grid-column: 1;
+    padding: 0;
+    justify-self: start;
+    max-width: 44ch;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-stacked {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .header-right {
+    gap: 12px;
+    align-items: center;
+  }
+
+  .cta-pill {
+    padding: 2px 0 5px;
+    font-size: 11px;
+    letter-spacing: 0.07em;
+  }
+
+  .hero-lockup {
+    padding-top: 96px;
+  }
+
+  .hero-headline {
+    --hero-size: clamp(28px, 8.4vw, 56px);
+  }
+
+  .hero-row-mid {
+    font-size: clamp(28px, 8.8vw, 58px);
+  }
+
+  .hero-row-top {
+    padding-left: 6%;
+  }
+
+  .hero-row-bottom {
+    padding-left: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .hero-subhead {
+    max-width: 34ch;
+    font-size: 13.5px;
+    padding-top: 0;
+  }
+
+  .hero-markets {
+    display: none;
+  }
+
+  .hero-footer-bar {
+    justify-content: center;
+  }
+
+  .scroll-rail {
+    display: none;
+  }
+}

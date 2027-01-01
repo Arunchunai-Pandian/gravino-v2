@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Gravino | Embedded Business Communications Partner</title>
+  <meta
+    name="description"
+    content="An embedded business communications partner: we work as part of your team on the decks, reports and brand work your business is judged by."
+  />
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=switzer@200,300,400,500,600,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/hero.css" />
+  <link rel="stylesheet" href="../styles/sections.css" />
+  <link rel="stylesheet" href="../styles/inner.css" />
+  <link rel="stylesheet" href="../styles/why.css?v=20270101k" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body class="why-page inner-page">
+  <!-- Minimal Executive Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="../" class="brand-lockup" aria-label="Gravino — Home">
+      <img src="../assets/logo.png" alt="Gravino" class="brand-logo" width="126" height="36" />
+    </a>
+
+    <div class="header-right">
+      <a href="../contact/" class="cta-pill">
+        <span>Start a project</span>
+        <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <nav class="nav-stacked" aria-label="Primary navigation">
+        <a href="./" class="is-active">Why Gravino</a>
+        <a href="../services/">Services</a>
+        <a href="../portfolio/">Portfolio</a>
+        <a href="../contact/">Contact</a>
+      </nav>
+
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="./">Why Gravino</a>
+    <a href="../services/">Services</a>
+    <a href="../portfolio/">Portfolio</a>
+    <a href="../contact/">Contact</a>
+    <a href="../contact/" class="cta-pill drawer-cta">
+      <span>Start a project</span>
+      <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
+
+  <!-- Right-Edge Full-Page Scroll Rail -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scrollRailFill"></div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         FULL-PAGE SECTION 1: INTERACTIVE FROSTED-TILE HERO
+         ==================================================================== -->
+    <section class="why-section why-hero" id="whyHero" aria-label="Why Gravino">
+      <!-- Interactive Frosted 3D Cushion-Tile Grid & Animated Brand Aurora -->
+      <div class="why-tile-stage" aria-hidden="true">
+        <div class="why-aurora" id="whyAurora">
+          <span class="why-aurora-blob why-aurora-blob--purple"></span>
+          <span class="why-aurora-blob why-aurora-blob--blue"></span>
+          <span class="why-aurora-blob why-aurora-blob--jade"></span>
+          <span class="why-aurora-blob why-aurora-blob--orchid"></span>
+        </div>
+        <div class="why-cursor-glow" id="whyCursorGlow"></div>
+        <div class="why-tile-grid" id="whyTileGrid"></div>
+      </div>
+
+      <!-- Right-Center Bold Editorial Hero Typography -->
+      <div class="why-hero-inner">
+        <div class="why-hero-content">
+          <h1 class="why-hero-title">
+            <span class="line-light">We work as</span>
+            <span class="line-bold">part of your team.</span>
+          </h1>
+          <p class="why-hero-sub">
+            Embedded Business<br />Communications Partner
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Scroll Cue -->
+      <div class="why-hero-bottom">
+        <button type="button" class="scroll-cue" data-jump="embedded-0" aria-label="Scroll to What Embedded Means">
+          <span class="scroll-cue-circle" aria-hidden="true">&darr;</span>
+          <span>Scroll to explore</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FULL-PAGE SECTION 2: 01 WHAT EMBEDDED MEANS (4 ROUNDED FLUTED-GLASS CARDS)
+         ==================================================================== -->
+    <section class="why-embedded-track" id="embedded" aria-label="What embedded means">
+      <div class="why-embedded-sticky">
+        <div class="why-embedded-inner">
+          <!-- Editorial Header (Architectural Top-Left Rhythm) -->
+          <div class="why-embedded-head">
+            <div class="embedded-rule-bar">
+              <span class="embedded-rule-num">01</span>
+              <span class="embedded-rule-line" aria-hidden="true"></span>
+              <span class="embedded-rule-tag">What Embedded Means</span>
+            </div>
+            <h2 class="embedded-h2">
+              What that means in <span class="page-title-accent">practice.</span>
+            </h2>
+          </div>
+
+          <!-- 4 Rounded-Corner Cards: Hover or Scroll to Highlight & Reveal Fluted-Glass Art + Copy -->
+          <div class="embedded-cards-grid" id="embeddedCardsGrid">
+            <article
+              class="embedded-card is-active"
+              data-embedded-index="0"
+              role="button"
+              tabindex="0"
+              aria-pressed="true"
+            >
+              <div class="embedded-card-curtain" aria-hidden="true">
+                <canvas class="embedded-flute-canvas"></canvas>
+                <div class="embedded-curtain-scrim"></div>
+              </div>
+              <div class="embedded-card-content">
+                <div class="embedded-card-top">
+                  <span class="embedded-card-num">01</span>
+                  <h3 class="embedded-card-title">We learn your business once</h3>
+                  <p class="embedded-card-body">
+                    Your numbers, your market, the way you talk about both. Every piece of work
+                    after the first starts from what we already know, so the first draft is already close.
+                  </p>
+                </div>
+                <div class="embedded-card-foot" aria-hidden="true">
+                  <span class="embedded-card-bar"></span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="embedded-card"
+              data-embedded-index="1"
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+            >
+              <div class="embedded-card-curtain" aria-hidden="true">
+                <canvas class="embedded-flute-canvas"></canvas>
+                <div class="embedded-curtain-scrim"></div>
+              </div>
+              <div class="embedded-card-content">
+                <div class="embedded-card-top">
+                  <span class="embedded-card-num">02</span>
+                  <h3 class="embedded-card-title">We work to your calendar</h3>
+                  <p class="embedded-card-body">
+                    Board cycles, funding rounds, reporting season, launches. We plan around the
+                    dates that matter to you, so the work is ready before it is needed.
+                  </p>
+                </div>
+                <div class="embedded-card-foot" aria-hidden="true">
+                  <span class="embedded-card-bar"></span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="embedded-card"
+              data-embedded-index="2"
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+            >
+              <div class="embedded-card-curtain" aria-hidden="true">
+                <canvas class="embedded-flute-canvas"></canvas>
+                <div class="embedded-curtain-scrim"></div>
+              </div>
+              <div class="embedded-card-content">
+                <div class="embedded-card-top">
+                  <span class="embedded-card-num">03</span>
+                  <h3 class="embedded-card-title">One contact for every format</h3>
+                  <p class="embedded-card-body">
+                    Deck, report, film or brand system: one person is accountable for it, and one
+                    standard runs across all of it.
+                  </p>
+                </div>
+                <div class="embedded-card-foot" aria-hidden="true">
+                  <span class="embedded-card-bar"></span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="embedded-card"
+              data-embedded-index="3"
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+            >
+              <div class="embedded-card-curtain" aria-hidden="true">
+                <canvas class="embedded-flute-canvas"></canvas>
+                <div class="embedded-curtain-scrim"></div>
+              </div>
+              <div class="embedded-card-content">
+                <div class="embedded-card-top">
+                  <span class="embedded-card-num">04</span>
+                  <h3 class="embedded-card-title">Sized to the work</h3>
+                  <p class="embedded-card-body">
+                    A defined project when the scope is clear, a retainer when the work is continuous.
+                    You pay for the capacity you use.
+                  </p>
+                </div>
+                <div class="embedded-card-foot" aria-hidden="true">
+                  <span class="embedded-card-bar"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="embedded-step-meta">
+            <span class="embedded-step-counter" id="embeddedCounter">01 / 04</span>
+            <span class="embedded-step-hint">Scroll or hover a card to explore</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FULL-PAGE SECTION 3: 02 WHERE WE FIT (BLACK BG + 3 FLUTED GLASS-MORPH BOXES)
+         ==================================================================== -->
+    <section class="why-section why-fit-dark" id="where-we-fit" aria-label="Where we fit">
+      <!-- Live Interactive Three.js Obsidian Background + 3 Fluted Glass-Morph Shades -->
+      <canvas class="why-fit-canvas" id="whereFitCanvas" aria-hidden="true"></canvas>
+
+      <div class="why-fit-inner">
+        <!-- Upper Architectural Editorial Header (Matches AIPatrn Reference Rhythm) -->
+        <div class="why-fit-head">
+          <div class="fit-rule-bar">
+            <span class="fit-rule-num">02</span>
+            <span class="fit-rule-line" aria-hidden="true"></span>
+            <span class="fit-rule-tag">Where We Fit</span>
+          </div>
+
+          <h2 class="why-fit-title">
+            We become part of how<br />
+            your company <span class="fit-title-accent">communicates.</span>
+          </h2>
+
+          <div class="why-fit-subrow">
+            <span class="why-fit-pill">Embedded Partner</span>
+            <p class="why-fit-lead">
+              Alongside the people you already have. Embedded means adding to your team, not replacing any part of it.
+            </p>
+          </div>
+        </div>
+
+        <!-- Lower 3 Equal-Size Fluted Glass-Morph Boxes (Shades: Iris, Cobalt, Mineral Jade) -->
+        <div class="why-fit-grid">
+          <article class="fit-glass-card" data-fit-card="0">
+            <div class="fit-card-top">
+              <span class="fit-card-badge">01</span>
+              <span class="fit-card-role">Leadership</span>
+            </div>
+            <div class="fit-card-bottom">
+              <div class="fit-card-title-row">
+                <h3>Your leadership</h3>
+                <span class="fit-card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <p>
+                They know the business better than anyone. We help turn what they know into
+                what an investor, a board or a market needs to hear.
+              </p>
+            </div>
+          </article>
+
+          <article class="fit-glass-card" data-fit-card="1">
+            <div class="fit-card-top">
+              <span class="fit-card-badge">02</span>
+              <span class="fit-card-role">Marketing</span>
+            </div>
+            <div class="fit-card-bottom">
+              <div class="fit-card-title-row">
+                <h3>Your marketing team</h3>
+                <span class="fit-card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <p>
+                They run the brand and the campaigns. We take on the high-stakes material
+                that lands on top of their day job.
+              </p>
+            </div>
+          </article>
+
+          <article class="fit-glass-card" data-fit-card="2">
+            <div class="fit-card-top">
+              <span class="fit-card-badge">03</span>
+              <span class="fit-card-role">Agency</span>
+            </div>
+            <div class="fit-card-bottom">
+              <div class="fit-card-title-row">
+                <h3>Your agency</h3>
+                <span class="fit-card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <p>
+                They lead the creative. We make sure the deck, the report and the story behind
+                them all say the same thing.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FULL-PAGE SECTION 4: 03 HOW WE WORK (LIGHT BG MATCHING OLD SITE TIMELINE)
+         ==================================================================== -->
+    <section class="why-section why-how-light" id="how-we-work" aria-label="How we work">
+      <div class="why-how-inner">
+        <div class="why-how-head">
+          <div class="embedded-rule-bar">
+            <span class="embedded-rule-num">03</span>
+            <span class="embedded-rule-line" aria-hidden="true"></span>
+            <span class="embedded-rule-tag">How We Work</span>
+          </div>
+          <h2 class="why-how-h2">
+            How the work <span class="page-title-accent">works.</span>
+          </h2>
+          <p class="why-how-lead">
+            Three things hold across every engagement, whatever the format.
+          </p>
+        </div>
+
+        <div class="how-timeline-wrap">
+          <!-- Connected Horizontal Timeline Spine (Matches Old Site!) -->
+          <div class="how-spine-x" aria-hidden="true">
+            <div class="how-spine-track"></div>
+            <div class="how-spine-fill" id="howSpineFill"></div>
+          </div>
+
+          <ol class="how-steps-grid">
+            <li class="how-step">
+              <span class="how-step-badge" aria-hidden="true">01</span>
+              <article class="how-step-card why-exec-card">
+                <span class="how-card-sheen" aria-hidden="true"></span>
+                <span class="how-card-ghost" aria-hidden="true">01</span>
+                <h3>Strategic precision</h3>
+                <p>Start from what the business has to prove. Then design to prove it.</p>
+              </article>
+            </li>
+
+            <li class="how-step">
+              <span class="how-step-badge" aria-hidden="true">02</span>
+              <article class="how-step-card why-exec-card">
+                <span class="how-card-sheen" aria-hidden="true"></span>
+                <span class="how-card-ghost" aria-hidden="true">02</span>
+                <h3>C-suite fluency</h3>
+                <p>Seed rounds, boardrooms, IPO roadshows, and the reporting that follows. 75+ years in exactly those rooms.</p>
+              </article>
+            </li>
+
+            <li class="how-step">
+              <span class="how-step-badge" aria-hidden="true">03</span>
+              <article class="how-step-card why-exec-card">
+                <span class="how-card-sheen" aria-hidden="true"></span>
+                <span class="how-card-ghost" aria-hidden="true">03</span>
+                <h3>One team, full range</h3>
+                <p>Five-slide teaser to launch film to annual report, held to one standard by one team.</p>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FULL-PAGE SECTION 5: CLOSING CTA + FOOTER
+         ==================================================================== -->
+    <div class="why-section why-closing" id="whyContact">
+      <section class="contact-section" aria-label="Start a project">
+        <div class="contact-inner">
+          <div class="cta-grid">
+            <div>
+              <span class="cta-eyebrow">Next Step</span>
+              <h2 class="cta-heading">
+                See how we would handle
+                <span class="cta-heading-accent">yours.</span>
+              </h2>
+            </div>
+            <div class="cta-right">
+              <p class="cta-copy">
+                Tell us about the deck, report, brand, film or campaign in front of you.
+                A senior member of our team comes back within a working day with questions,
+                an approach and a clear next step.
+              </p>
+              <div class="cta-actions">
+                <a href="../contact/" class="cta-primary-btn">
+                  <span>Start a project</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+                <a href="mailto:create@gravino.in" class="cta-email-link">create@gravino.in</a>
+              </div>
+              <p class="cta-assurances">
+                Confidential &nbsp;&middot;&nbsp; NDA available &nbsp;&middot;&nbsp; Copyright transfers to you
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer" aria-label="Footer">
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div>
+              <img src="../assets/logo.png" alt="Gravino" class="footer-brand-logo" width="108" height="30" />
+              <p class="footer-tagline">Where Balance Meets Value</p>
+              <p class="footer-desc">
+                Your embedded partner for business communication, brand identity,
+                marketing and experience.
+              </p>
+            </div>
+            <div>
+              <h3 class="footer-col-title">Pages</h3>
+              <ul class="footer-links">
+                <li><a href="../services/">What we cover</a></li>
+                <li><a href="./">Why Gravino</a></li>
+                <li><a href="../portfolio/">Portfolio</a></li>
+                <li><a href="../contact/">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="footer-col-title">Contact</h3>
+              <ul class="footer-links">
+                <li><a href="mailto:create@gravino.in">create@gravino.in</a></li>
+                <li>Chennai, India</li>
+                <li>US &middot; Europe &middot; Gulf &middot; India</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="footer-col-title">Legal</h3>
+              <ul class="footer-links">
+                <li><a href="../privacy/">Privacy Policy</a></li>
+                <li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+                <li><a href="mailto:create@gravino.in?subject=Website%20Issue">Report an issue</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>&copy; 2026 Gravino. All rights reserved.</span>
+            <span>Embedded Business Communications Partner</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module" src="../scripts/why.js?v=20270101l"></script>
+</body>
+</html>

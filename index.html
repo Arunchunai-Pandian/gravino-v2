@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gravino | Your Communications Partner</title>
+  <meta
+    name="description"
+    content="B2B presentations, documents and reports, made by a senior team that works as part of yours. Branding and campaigns when you need them."
+  />
+
+  <!-- Switzer (Fontshare) + IBM Plex Sans (Google Fonts) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=switzer@200,300,400,500,600,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles/tokens.css?v=20270101b" />
+  <link rel="stylesheet" href="./styles/hero.css?v=20270101b" />
+  <link rel="stylesheet" href="./styles/services.css?v=20270101b" />
+  <link rel="stylesheet" href="./styles/sections.css?v=20270101n" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Fallback soft gradient only if WebGL is unavailable -->
+  <div class="page-backdrop" aria-hidden="true"></div>
+
+  <!-- Interactive Three.js Atmospheric Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Real-time Frosted Glass Backdrop Blur Lens (pixel-synced directly behind the 3D sphere) -->
+  <div class="planet-glass-blur" id="planetGlassBlur" aria-hidden="true"></div>
+
+  <!-- Continuous 3D Optical Glass Planet Stage (floats above hero type so planet overlaps gracefully) -->
+  <canvas id="planet-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Executive Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="./" class="brand-lockup" aria-label="Gravino — Home">
+      <img
+        src="./assets/logo.png"
+        alt="Gravino"
+        class="brand-logo"
+        width="126"
+        height="36"
+      />
+    </a>
+
+    <div class="header-right">
+      <a href="./contact/" class="cta-pill">
+        <span>Start a project</span>
+        <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <nav class="nav-stacked" aria-label="Primary navigation">
+        <a href="./why-gravino/" data-nav="why">Why Gravino</a>
+        <a href="./services/" data-nav="services">Services</a>
+        <a href="./portfolio/" data-nav="portfolio">Portfolio</a>
+        <a href="./contact/" data-nav="contact">Contact</a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="./why-gravino/">Why Gravino</a>
+    <a href="./services/">Services</a>
+    <a href="./portfolio/">Portfolio</a>
+    <a href="./contact/">Contact</a>
+    <a href="./contact/" class="cta-pill drawer-cta">
+      <span>Start a project</span>
+      <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
+
+  <!-- Subtle Right-Edge Progress Indicator -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scrollRailFill"></div>
+  </div>
+
+  <!-- Hero Pinned Scroll Stage (Beat 1: Hero Lockup -> Beat 2: Glass Planet Detach & Zoom) -->
+  <main id="top">
+    <section class="hero-runway" id="heroRunway" aria-label="Hero">
+      <div class="hero-sticky">
+
+        <!-- Beat 1: Architectural Hero Typography -->
+        <div class="hero-lockup" id="heroLockup">
+          <h1 class="hero-headline">
+            <span class="hero-row-top reveal-line reveal-delay-1">
+              <span class="glyph-y" id="glyphY">Y</span>
+              <span class="orb-slot" id="orbSlot" aria-label="O">
+                <img
+                  src="./assets/logo-bubble.webp"
+                  alt=""
+                  class="orb-slot-fallback"
+                />
+              </span>
+              <span class="glyph-ur" id="glyphUR">UR</span>
+            </span>
+
+            <span class="hero-row-mid reveal-line reveal-delay-2" id="rowMid">
+              COMMUNICATIONS
+            </span>
+
+            <span class="hero-row-bottom">
+              <span class="word-partner reveal-line reveal-delay-3" id="wordPartner">
+                PARTNER
+              </span>
+              <span class="hero-subhead reveal-line reveal-delay-4" id="heroSubhead">
+                The communications team inside your business. Investor decks,
+                reports, brand and campaigns, made by a senior team that works
+                as part of yours.
+              </span>
+            </span>
+          </h1>
+        </div>
+
+        <!-- Quiet Footer Metadata & Scroll Prompt -->
+        <div class="hero-footer-bar" id="heroFooterBar">
+          <div class="hero-markets">
+            <span>Chennai</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span>US</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span>Europe</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span>Gulf</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span>India</span>
+          </div>
+
+          <div class="scroll-cue">
+            <span class="scroll-cue-circle" aria-hidden="true">&darr;</span>
+            <span>Scroll to explore</span>
+          </div>
+        </div>
+
+        <!-- Beat 2: What We Cover — Flanking the Zoomed Planet, Marble Moon & Brand Rings -->
+        <div class="orbit-stage-copy" id="orbitStageCopy" aria-hidden="true">
+          <div class="orbit-col-left">
+            <div class="orbit-eyebrow">What we cover</div>
+            <h2 class="orbit-heading">
+              Four capabilities.
+              <span class="orbit-heading-accent">One embedded partner.</span>
+            </h2>
+            <p class="orbit-body">
+              The same people across every format, so nothing is lost between
+              the deck, the brand and the campaign.
+            </p>
+          </div>
+
+          <div class="orbit-col-right">
+            <ul class="capability-lines" aria-label="Four capabilities">
+              <li><span class="cap-idx">01</span><span class="cap-name">Business Communication</span></li>
+              <li><span class="cap-idx">02</span><span class="cap-name">Brand Identity</span></li>
+              <li><span class="cap-idx">03</span><span class="cap-name">Marketing &amp; Growth</span></li>
+              <li><span class="cap-idx">04</span><span class="cap-name">Experience &amp; Engagement</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 2: What We Cover — Scroll-Driven 01-04 Totem & Frosted Glass Capabilities Card -->
+    <section class="services-runway" id="services" aria-label="What we cover">
+      <div class="services-sticky">
+        <div class="services-container">
+
+          <!-- Left Column: Section Heading + Open Lower-Left Dock for the 3D Glass Planet -->
+          <div class="services-intro">
+            <span class="services-eyebrow">What we cover</span>
+            <h2 class="services-heading">
+              From the board deck
+              <span class="services-heading-accent">to the launch film.</span>
+            </h2>
+            <p class="services-lead">
+              One team across all four, so your story stays the same in every format.
+            </p>
+          </div>
+
+          <!-- Right Stage: Overlapping 01-04 Totem + Translucent Frosted Glass Card -->
+          <div class="services-stage">
+
+            <div class="totem-wrap" aria-label="Select capability">
+              <div class="totem-numbers" id="totemNumbers">
+                <button type="button" class="num-selector active" data-target="cap-1" data-index="0" aria-label="01 Business Communication" aria-pressed="true">
+                  <span class="num-text">01</span>
+                  <span class="num-label">Business Communication</span>
+                </button>
+                <button type="button" class="num-selector" data-target="cap-2" data-index="1" aria-label="02 Brand Identity" aria-pressed="false">
+                  <span class="num-text">02</span>
+                  <span class="num-label">Brand Identity</span>
+                </button>
+                <button type="button" class="num-selector" data-target="cap-3" data-index="2" aria-label="03 Marketing &amp; Growth" aria-pressed="false">
+                  <span class="num-text">03</span>
+                  <span class="num-label">Marketing &amp; Growth</span>
+                </button>
+                <button type="button" class="num-selector" data-target="cap-4" data-index="3" aria-label="04 Experience &amp; Engagement" aria-pressed="false">
+                  <span class="num-text">04</span>
+                  <span class="num-label">Experience &amp; Engagement</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="cap-card">
+              <div class="cap-panel-stage">
+
+                <!-- 01: Business Communication -->
+                <div id="cap-1" class="cap-content-panel is-active">
+                  <span class="cap-mobile-label">01</span>
+                  <h3 class="cap-title">Business Communication</h3>
+                  <p class="cap-desc cap-item-1">The decks, reports and documents your business is judged by.</p>
+                  <ul class="dl-grid cap-item-2" aria-label="Business Communication deliverables">
+                    <li class="dl-tile"><span class="dl-name">Investor &amp; pitch decks</span></li>
+                    <li class="dl-tile"><span class="dl-name">Board presentations</span></li>
+                    <li class="dl-tile"><span class="dl-name">Annual reports</span></li>
+                    <li class="dl-tile"><span class="dl-name">Whitepapers &amp; briefs</span></li>
+                    <li class="dl-tile"><span class="dl-name">Newsletters &amp; internal comms</span></li>
+                    <li class="dl-tile"><span class="dl-name">Data &amp; infographics</span></li>
+                    <li class="dl-tile"><span class="dl-name">IPO &amp; roadshow decks</span></li>
+                    <li class="dl-tile"><span class="dl-name">Keynotes &amp; speeches</span></li>
+                    <li class="dl-tile"><span class="dl-name">Sustainability &amp; ESG reports</span></li>
+                    <li class="dl-tile"><span class="dl-name">Stakeholder reports</span></li>
+                    <li class="dl-tile"><span class="dl-name">Case studies</span></li>
+                    <li class="dl-tile"><span class="dl-name">Research synthesis</span></li>
+                  </ul>
+                  <div class="cap-link-row cap-item-3">
+                    <a href="./services/#business-communication" class="cap-detail-link">
+                      <span>See Business Communication in detail</span>
+                      <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                    <span class="cap-step-counter">01 / 04</span>
+                  </div>
+                </div>
+
+                <!-- 02: Brand Identity -->
+                <div id="cap-2" class="cap-content-panel">
+                  <span class="cap-mobile-label">02</span>
+                  <h3 class="cap-title">Brand Identity</h3>
+                  <p class="cap-desc cap-item-1">How your business is recognised, wherever people meet it.</p>
+                  <ul class="dl-grid cap-item-2" aria-label="Brand Identity deliverables">
+                    <li class="dl-tile"><span class="dl-name">Strategy &amp; positioning</span></li>
+                    <li class="dl-tile"><span class="dl-name">Naming</span></li>
+                    <li class="dl-tile"><span class="dl-name">Logo &amp; identity</span></li>
+                    <li class="dl-tile"><span class="dl-name">Brand guidelines</span></li>
+                    <li class="dl-tile"><span class="dl-name">Presentation templates</span></li>
+                    <li class="dl-tile"><span class="dl-name">Stationery &amp; collateral</span></li>
+                    <li class="dl-tile"><span class="dl-name">Brand architecture</span></li>
+                    <li class="dl-tile"><span class="dl-name">Messaging &amp; taglines</span></li>
+                    <li class="dl-tile"><span class="dl-name">Rebranding</span></li>
+                    <li class="dl-tile"><span class="dl-name">Asset libraries</span></li>
+                    <li class="dl-tile"><span class="dl-name">Brand compliance tools</span></li>
+                    <li class="dl-tile"><span class="dl-name">Merchandise</span></li>
+                  </ul>
+                  <div class="cap-link-row cap-item-3">
+                    <a href="./services/#brand-identity" class="cap-detail-link">
+                      <span>See Brand Identity in detail</span>
+                      <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                    <span class="cap-step-counter">02 / 04</span>
+                  </div>
+                </div>
+
+                <!-- 03: Marketing & Growth -->
+                <div id="cap-3" class="cap-content-panel">
+                  <span class="cap-mobile-label">03</span>
+                  <h3 class="cap-title">Marketing &amp; Growth</h3>
+                  <p class="cap-desc cap-item-1">The work that takes your story to market, and keeps it there.</p>
+                  <ul class="dl-grid cap-item-2" aria-label="Marketing and Growth deliverables">
+                    <li class="dl-tile"><span class="dl-name">Launch campaigns</span></li>
+                    <li class="dl-tile"><span class="dl-name">Social content</span></li>
+                    <li class="dl-tile"><span class="dl-name">Ad creative</span></li>
+                    <li class="dl-tile"><span class="dl-name">Websites</span></li>
+                    <li class="dl-tile"><span class="dl-name">Sales collateral</span></li>
+                    <li class="dl-tile"><span class="dl-name">Awareness campaigns</span></li>
+                    <li class="dl-tile"><span class="dl-name">Go-to-market kits</span></li>
+                    <li class="dl-tile"><span class="dl-name">Campaign playbooks</span></li>
+                    <li class="dl-tile"><span class="dl-name">Campaign motion</span></li>
+                    <li class="dl-tile"><span class="dl-name">Art direction</span></li>
+                    <li class="dl-tile"><span class="dl-name">Service menus</span></li>
+                    <li class="dl-tile"><span class="dl-name">Community outreach</span></li>
+                  </ul>
+                  <div class="cap-link-row cap-item-3">
+                    <a href="./services/#marketing-growth" class="cap-detail-link">
+                      <span>See Marketing &amp; Growth in detail</span>
+                      <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                    <span class="cap-step-counter">03 / 04</span>
+                  </div>
+                </div>
+
+                <!-- 04: Experience & Engagement -->
+                <div id="cap-4" class="cap-content-panel">
+                  <span class="cap-mobile-label">04</span>
+                  <h3 class="cap-title">Experience &amp; Engagement</h3>
+                  <p class="cap-desc cap-item-1">Where your brand moves, responds and fills a room.</p>
+                  <ul class="dl-grid cap-item-2" aria-label="Experience and Engagement deliverables">
+                    <li class="dl-tile"><span class="dl-name">Launch &amp; brand films</span></li>
+                    <li class="dl-tile"><span class="dl-name">3D &amp; product visuals</span></li>
+                    <li class="dl-tile"><span class="dl-name">UX/UI &amp; product</span></li>
+                    <li class="dl-tile"><span class="dl-name">Exhibition booths</span></li>
+                    <li class="dl-tile"><span class="dl-name">Wayfinding &amp; signage</span></li>
+                    <li class="dl-tile"><span class="dl-name">Packaging</span></li>
+                    <li class="dl-tile"><span class="dl-name">Explainer videos</span></li>
+                    <li class="dl-tile"><span class="dl-name">Motion graphics</span></li>
+                    <li class="dl-tile"><span class="dl-name">Experiential activations</span></li>
+                    <li class="dl-tile"><span class="dl-name">Event &amp; stage design</span></li>
+                    <li class="dl-tile"><span class="dl-name">Environmental branding</span></li>
+                    <li class="dl-tile"><span class="dl-name">Print</span></li>
+                  </ul>
+                  <div class="cap-link-row cap-item-3">
+                    <a href="./services/#experience-engagement" class="cap-detail-link">
+                      <span>See Experience &amp; Engagement in detail</span>
+                      <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                    <span class="cap-step-counter">04 / 04</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2.5: Editorial Gallery Marquee (Continuous Section 2 Atmospheric BG) -->
+    <section class="marquee-section" id="gallery" aria-label="Work gallery">
+      <div class="marquee-header">
+        <h2 class="marquee-kicker">Boardroom To Launch</h2>
+      </div>
+
+      <div class="marquee-stage">
+        <!-- Monumental Bold Background Word Spanning Edge-to-Edge Behind Staggered Cards -->
+        <div class="marquee-bg-word" aria-hidden="true">crafted(&bull;)</div>
+
+        <!-- Slow Right-to-Left Seamless Infinite Staggered Collage Track -->
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <!-- Group A -->
+            <div class="marquee-group">
+              <figure class="m-card m-card--hero-16x9 m-offset-mid" role="button" tabindex="0" data-lb-idx="0" data-category-label="Presentation" data-title="VeloGrid — Corporate Pitch Deck" data-caption="4-slide corporate pitch showcase built for executive alignment and investor clarity.">
+                <img src="./assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt="VeloGrid corporate pitch presentation" loading="lazy" />
+              </figure>
+
+              <figure class="m-card m-card--hero-16x9 m-offset-low" role="button" tabindex="0" data-lb-idx="1" data-category-label="Documentation" data-title="AegisCore — Technical Documentation" data-caption="Structured 4-slide technical documentation system designed for clear engineering and board review.">
+                <img src="./assets/presentation_portfolio_samples_16x9/02_AegisCore_Technical_Documentation_4_Slide_Showcase.webp" alt="AegisCore technical documentation" loading="lazy" />
+              </figure>
+
+              <figure class="m-card m-card--tall m-offset-high" role="button" tabindex="0" data-lb-idx="2" data-category-label="Marketing &amp; Growth" data-title="Study UK — Campaign Creative" data-caption="Social and digital outreach creative for international education.">
+                <img src="./assets/Study_UK1_1.webp" alt="Study UK campaign visual" loading="lazy" />
+              </figure>
+
+              <div class="m-stack-col m-offset-mid-low">
+                <div class="m-micro-label" aria-hidden="true">
+                  <span>Decks</span>
+                  <span>Reports</span>
+                  <span>Brand</span>
+                  <span>Campaigns</span>
+                </div>
+                <figure class="m-card m-card--med-16x9" role="button" tabindex="0" data-lb-idx="3" data-category-label="Presentation" data-title="Aera — Product Launch Deck" data-caption="Bento-style 4-slide launch presentation crafted for high-impact executive reveals.">
+                  <img src="./assets/presentation_portfolio_samples_16x9/03_Aera_Product_Launch_Bento_4_Slide_Showcase.webp" alt="Aera product launch deck" loading="lazy" />
+                </figure>
+              </div>
+
+              <figure class="m-card m-card--hero-16x9 m-offset-high" role="button" tabindex="0" data-lb-idx="4" data-category-label="Presentation" data-title="Pulseform — Brand Strategy Deck" data-caption="4-slide brand strategy showcase uniting positioning, voice and visual direction.">
+                <img src="./assets/presentation_portfolio_samples_16x9/04_Pulseform_Brand_Strategy_4_Slide_Showcase.webp" alt="Pulseform brand strategy deck" loading="lazy" />
+              </figure>
+
+              <figure class="m-card m-card--sm-16x9 m-offset-low" role="button" tabindex="0" data-lb-idx="5" data-category-label="Documentation" data-title="Novafin — Key Metrics Slide" data-caption="Single-slide executive KPI synthesis engineered for instant boardroom legibility.">
+                <img src="./assets/presentation_portfolio_samples_16x9/05_Novafin_Key_Metrics_Single_Slide.webp" alt="Novafin key metrics slide" loading="lazy" />
+              </figure>
+
+              <div class="m-stack-col m-offset-mid">
+                <div class="m-micro-label" aria-hidden="true">
+                  <span>Strategy</span>
+                  <span>Packaging</span>
+                  <span>Motion</span>
+                  <span>Experience</span>
+                </div>
+                <figure class="m-card m-card--med-16x9" role="button" tabindex="0" data-lb-idx="6" data-category-label="Marketing &amp; Growth" data-title="Kerala — Destination Visual" data-caption="Editorial travel and cultural campaign artwork.">
+                  <img src="./assets/Kerala%20copy.webp" alt="Kerala destination campaign" loading="lazy" />
+                </figure>
+              </div>
+
+              <figure class="m-card m-card--tall m-offset-low" role="button" tabindex="0" data-lb-idx="7" data-category-label="Marketing &amp; Growth" data-title="Campaign Poster — Archive" data-caption="Vertical campaign poster and digital outreach visual.">
+                <img src="./assets/00dc84_72b892b331ee43928c8dff48bb804709~mv2.avif" alt="Campaign poster artwork" loading="lazy" />
+              </figure>
+            </div>
+
+            <!-- Group B (Exact Duplicate for Seamless Infinite Loop) -->
+            <div class="marquee-group" aria-hidden="true">
+              <figure class="m-card m-card--hero-16x9 m-offset-mid" data-lb-idx="0">
+                <img src="./assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt="" loading="lazy" />
+              </figure>
+
+              <figure class="m-card m-card--hero-16x9 m-offset-low" data-lb-idx="1">
+                <img src="./assets/presentation_portfolio_samples_16x9/02_AegisCore_Technical_Documentation_4_Slide_Showcase.webp" alt="" loading="lazy" />
+              </figure>
+
+              <figure class="m-card m-card--tall m-offset-high" data-lb-idx="2">
+                <img src="./assets/Study_UK1_1.webp" alt="" loading="lazy" />
+              </figure>
+
+              <div class="m-stack-col m-offset-mid-low">
+                <div class="m-micro-label">
+                  <span>Decks</span>
+                  <span>Reports</span>
+                  <span>Brand</span>
+                  <span>Campaigns</span>
+                </div>
+                <figure class="m-card m-card--med-16x9" data-lb-idx="3">
+                  <img src="./assets/presentation_portfolio_samples_16x9/03_Aera_Product_Launch_Bento_4_Slide_Showcase.webp" alt="" loading="lazy" />
+                </figure>
+              </div>
+
+              <figure class="m-card m-card--hero-16x9 m-offset-high" data-lb-idx="4">
+                <img src="./assets/presentation_portfolio_samples_16x9/04_Pulseform_Brand_Strategy_4_Slide_Showcase.webp" alt="" loading="lazy" />
+              </figure>
+
+              <figure class="m-card m-card--sm-16x9 m-offset-low" data-lb-idx="5">
+                <img src="./assets/presentation_portfolio_samples_16x9/05_Novafin_Key_Metrics_Single_Slide.webp" alt="" loading="lazy" />
+              </figure>
+
+              <div class="m-stack-col m-offset-mid">
+                <div class="m-micro-label">
+                  <span>Strategy</span>
+                  <span>Packaging</span>
+                  <span>Motion</span>
+                  <span>Experience</span>
+                </div>
+                <figure class="m-card m-card--med-16x9" data-lb-idx="6">
+                  <img src="./assets/Kerala%20copy.webp" alt="" loading="lazy" />
+                </figure>
+              </div>
+
+              <figure class="m-card m-card--tall m-offset-low" data-lb-idx="7">
+                <img src="./assets/00dc84_72b892b331ee43928c8dff48bb804709~mv2.avif" alt="" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-footer">
+        <p class="marquee-caption">
+          From boardroom decks and annual reports to brand identities, packaging and launch
+          campaigns—every touchpoint built by one senior team to hold the same standard.
+        </p>
+
+        <div class="marquee-pillars" aria-label="Core formats">
+          <span>Investor &amp; Board Decks</span>
+          <span>Annual &amp; ESG Reports</span>
+          <span>Brand Architecture</span>
+          <span>Launch Campaigns</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Presentation Design (Black BG — Source + 3 Enhancement Levels) -->
+    <section class="pres-section" id="presentation" aria-label="Presentation Design">
+      <div class="pres-inner">
+        <div class="pres-top">
+          <div>
+            <span class="pres-eyebrow">Presentation Design</span>
+            <h2 class="pres-heading">From raw slides to the room that decides.</h2>
+          </div>
+          <span class="pres-hint">Source &middot; 03 Levels of Craft</span>
+        </div>
+
+        <div class="pres-stage">
+          <!-- Left Column: Constant Source Slide Reference -->
+          <div class="pres-source">
+            <div class="pres-source-head">
+              <h3 class="pres-col-label">Source</h3>
+            </div>
+            <figure class="pres-source-frame">
+              <img
+                src="./assets/presentation/goro-level1.webp"
+                alt="Original unformatted source slide before Gravino enhancement"
+                width="960"
+                height="540"
+                loading="lazy"
+              />
+            </figure>
+            <p class="pres-source-cap">
+              Raw bullets and flat hierarchy before our senior presentation team steps in.
+            </p>
+          </div>
+
+          <!-- Center Column: Level 1 / Level 2 / Level 3 Interactive Showcase -->
+          <div class="pres-main">
+            <div class="pres-tabs" role="tablist" aria-label="Presentation enhancement levels">
+              <button type="button" role="tab" class="pres-tab is-selected" data-pres-lvl="0" aria-selected="true">
+                <span>Level 1</span>
+              </button>
+              <button type="button" role="tab" class="pres-tab" data-pres-lvl="1" aria-selected="false">
+                <span>Level 2</span>
+              </button>
+              <button type="button" role="tab" class="pres-tab" data-pres-lvl="2" aria-selected="false">
+                <span>Level 3</span>
+              </button>
+            </div>
+
+            <div class="pres-viewer">
+              <figure class="pres-media is-active" data-pres-media="0">
+                <img
+                  src="./assets/presentation/goro-before.webp"
+                  alt="Level 01 Express brand-aligned slide redesign"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                />
+              </figure>
+              <figure class="pres-media" data-pres-media="1">
+                <img
+                  src="./assets/presentation/goro-level2.webp"
+                  alt="Level 02 Craft visual storytelling slide redesign"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                />
+              </figure>
+              <figure class="pres-media" data-pres-media="2">
+                <video
+                  id="presLevel3Video"
+                  class="pres-lvl-video"
+                  src="./assets/presentation/goro-level3.mp4"
+                  poster="./assets/presentation/goro-level3-poster.webp"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Level 03 Impact animated executive presentation"
+                ></video>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Right Column: Crisp Dynamic "What We Deliver" Panel -->
+          <aside class="pres-deliver" aria-live="polite">
+            <h3 class="pres-deliver-label">What We Deliver</h3>
+
+            <div class="pres-deliver-panel is-active" data-pres-panel="0">
+              <p class="pres-deliver-summary">
+                Brand-compliant decks delivered at executive speed and scale.
+              </p>
+              <ul class="pres-deliver-list">
+                <li>Formatted cleanly to your brand guidelines</li>
+                <li>Consistent typography, grids and visual rhythm</li>
+                <li>Template reskinning across legacy and live decks</li>
+                <li>Proofreading and light structural cleanup</li>
+              </ul>
+            </div>
+
+            <div class="pres-deliver-panel" data-pres-panel="1">
+              <p class="pres-deliver-summary">
+                Structured visual storytelling built for boardroom clarity and buy-in.
+              </p>
+              <ul class="pres-deliver-list">
+                <li>Context-driven layouts built for decision-makers</li>
+                <li>Custom diagrams, charts, icons and imagery</li>
+                <li>Refined slide hierarchy and cleaner content flow</li>
+                <li>Purposeful animations for smooth live delivery</li>
+              </ul>
+            </div>
+
+            <div class="pres-deliver-panel" data-pres-panel="2">
+              <p class="pres-deliver-summary">
+                Story-led flagship presentations engineered to win the room.
+              </p>
+              <ul class="pres-deliver-list">
+                <li>Narrative architecture built around what you must prove</li>
+                <li>Deep editorial sharpening for investors and C-suite</li>
+                <li>Bespoke visual systems and executive data storytelling</li>
+                <li>Motion graphics and seamless cinema-grade transitions</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Case Studies (Grey BG — Musign Products Accordion Style, 4 Items) -->
+    <section class="gallery-runway" id="portfolio" aria-label="Case studies">
+      <div class="gallery-sticky">
+        <div class="gallery-inner">
+          <div class="gallery-top">
+            <div>
+              <span class="gallery-eyebrow">Case Studies</span>
+              <h2 class="gallery-heading">Case studies, from brief to the finished piece.</h2>
+            </div>
+            <span class="gallery-scroll-hint">Scroll &middot; 04 Case Studies</span>
+          </div>
+
+          <ol class="gallery-list" id="galleryList">
+            <!-- 01 -->
+            <li class="gallery-row is-active" data-gallery-index="0">
+              <button type="button" class="gallery-row-trigger" aria-expanded="true">
+                <span class="gallery-row-left-head">
+                  <span class="gallery-idx">01</span>
+                  <span class="gallery-title">The Grid</span>
+                </span>
+                <span class="gallery-cat-collapsed">Brand Identity</span>
+              </button>
+              <div class="gallery-row-body">
+                <div class="gallery-meta-col">
+                  <span class="gallery-cat-active">Brand Identity</span>
+                  <p class="gallery-desc">
+                    An identity for Chennai’s first fully electric karting club: the name’s story,
+                    the line, the mark, and everything it lands on, from tickets to merchandise.
+                  </p>
+                  <a href="./portfolio/the-grid/" class="gallery-detail-link">
+                    <span>Case study &middot; View details</span>
+                    <span class="link-arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+                <a href="./portfolio/the-grid/" class="gallery-shot" aria-label="View The Grid case study">
+                  <img src="./work/the-grid/cover.webp" alt="The Grid brand identity case study" loading="lazy" />
+                </a>
+              </div>
+            </li>
+
+            <!-- 02 -->
+            <li class="gallery-row" data-gallery-index="1">
+              <button type="button" class="gallery-row-trigger" aria-expanded="false">
+                <span class="gallery-row-left-head">
+                  <span class="gallery-idx">02</span>
+                  <span class="gallery-title">Pivo</span>
+                </span>
+                <span class="gallery-cat-collapsed">Concept Brand Pitch</span>
+              </button>
+              <div class="gallery-row-body">
+                <div class="gallery-meta-col">
+                  <span class="gallery-cat-active">Concept Brand Pitch</span>
+                  <p class="gallery-desc">
+                    A Russian-inspired premium beer brand for the Indian market: the story,
+                    the identity, the packaging and the launch campaign.
+                  </p>
+                  <a href="./portfolio/pivo/" class="gallery-detail-link">
+                    <span>Case study &middot; View details</span>
+                    <span class="link-arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+                <a href="./portfolio/pivo/" class="gallery-shot" aria-label="View Pivo case study">
+                  <img src="./work/pivo/cover.webp" alt="Pivo concept brand pitch case study" loading="lazy" />
+                </a>
+              </div>
+            </li>
+
+            <!-- 03 -->
+            <li class="gallery-row" data-gallery-index="2">
+              <button type="button" class="gallery-row-trigger" aria-expanded="false">
+                <span class="gallery-row-left-head">
+                  <span class="gallery-idx">03</span>
+                  <span class="gallery-title">Zylo</span>
+                </span>
+                <span class="gallery-cat-collapsed">Concept Brand Pitch</span>
+              </button>
+              <div class="gallery-row-body">
+                <div class="gallery-meta-col">
+                  <span class="gallery-cat-active">Concept Brand Pitch</span>
+                  <p class="gallery-desc">
+                    A brand for the next generation of intelligent manufacturing: the positioning,
+                    the identity, an image style, social posts and a presentation system.
+                  </p>
+                  <a href="./portfolio/zylo/" class="gallery-detail-link">
+                    <span>Case study &middot; View details</span>
+                    <span class="link-arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+                <a href="./portfolio/zylo/" class="gallery-shot" aria-label="View Zylo case study">
+                  <img src="./work/zylo/cover.webp" alt="Zylo concept brand pitch case study" loading="lazy" />
+                </a>
+              </div>
+            </li>
+
+            <!-- 04 -->
+            <li class="gallery-row" data-gallery-index="3">
+              <button type="button" class="gallery-row-trigger" aria-expanded="false">
+                <span class="gallery-row-left-head">
+                  <span class="gallery-idx">04</span>
+                  <span class="gallery-title">Executive Decks</span>
+                </span>
+                <span class="gallery-cat-collapsed">Business Communication</span>
+              </button>
+              <div class="gallery-row-body">
+                <div class="gallery-meta-col">
+                  <span class="gallery-cat-active">Business Communication</span>
+                  <p class="gallery-desc">
+                    Investor pitch decks, annual reports, ESG disclosures and board presentations
+                    crafted for leadership teams across India, the Gulf, Europe and the US.
+                  </p>
+                  <a href="./contact/" class="gallery-detail-link">
+                    <span>Confidential work &middot; Request deck</span>
+                    <span class="link-arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+                <a href="./contact/" class="gallery-shot" aria-label="Request Executive Decks showcase">
+                  <img src="./assets/gallery-dummy.webp" alt="Executive Decks preview" loading="lazy" />
+                  <span class="gallery-shot-badge">Placeholder Artwork</span>
+                </a>
+              </div>
+            </li>
+          </ol>
+
+          <div class="gallery-bottom">
+            <a href="./portfolio/" class="gallery-all-link">Explore full works gallery &#8599;</a>
+            <span class="gallery-counter" id="galleryCounter">CASE STUDY 01 / 04</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Start a Project (White & Light Gradient) -->
+    <section class="contact-section" id="contact" aria-label="Start a project">
+      <div class="contact-inner">
+        <div class="cta-grid">
+          <div>
+            <span class="cta-eyebrow">Start a project</span>
+            <h2 class="cta-heading">
+              Tell us what you are
+              <span class="cta-heading-accent">working on.</span>
+            </h2>
+          </div>
+
+          <div class="cta-right">
+            <p class="cta-copy">
+              Tell us what it is and when it is due. A senior member of our team
+              replies within a working day with questions, an approach and a next step.
+            </p>
+            <div class="cta-actions">
+              <a href="./contact/" class="cta-primary-btn">
+                <span>Start a project</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a href="mailto:create@gravino.in" class="cta-email-link">create@gravino.in</a>
+            </div>
+            <p class="cta-assurances">
+              Confidential &nbsp;&middot;&nbsp; NDA available &nbsp;&middot;&nbsp; Copyright transfers to you
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 5: Executive Footer (White & Light Gradient) -->
+  <footer class="site-footer" aria-label="Footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <img src="./assets/logo.png" alt="Gravino" class="footer-brand-logo" width="108" height="30" />
+          <p class="footer-tagline">Where Balance Meets Value</p>
+          <p class="footer-desc">
+            Your embedded partner for business communication, brand identity,
+            marketing and experience.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Pages</h3>
+          <ul class="footer-links">
+            <li><a href="./services/">What we cover</a></li>
+            <li><a href="./why-gravino/">Why Gravino</a></li>
+            <li><a href="./portfolio/">Portfolio</a></li>
+            <li><a href="./contact/">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:create@gravino.in">create@gravino.in</a></li>
+            <li>Chennai, India</li>
+            <li>US &middot; Europe &middot; Gulf &middot; India</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="./privacy/">Privacy Policy</a></li>
+            <li><a href="./terms/">Terms &amp; Disclaimer</a></li>
+            <li><a href="mailto:create@gravino.in?subject=Website%20Issue">Report an issue</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Gravino. All rights reserved.</span>
+        <span>Embedded Business Communications Partner</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Enlarged Image Lightbox (Next / Previous + Keyboard Navigation) -->
+  <div
+    class="lightbox"
+    id="homeGalleryLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged artwork viewer"
+    aria-hidden="true"
+  >
+    <div class="lightbox-top">
+      <span class="lightbox-counter" id="homeLbCounter">01 / 08</span>
+      <button type="button" class="lightbox-close" id="homeLbClose" aria-label="Close enlarged view">
+        <span>Close</span>
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav lightbox-prev" id="homeLbPrev" aria-label="Previous image">
+        &larr;
+      </button>
+      <figure class="lightbox-figure">
+        <img src="" alt="" class="lightbox-img" id="homeLbImg" />
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="homeLbNext" aria-label="Next image">
+        &rarr;
+      </button>
+    </div>
+
+    <div class="lightbox-bottom">
+      <div>
+        <span class="lightbox-cat" id="homeLbCat">Category</span>
+        <h2 class="lightbox-title" id="homeLbTitle">Title</h2>
+      </div>
+      <p class="lightbox-caption" id="homeLbCaption"></p>
+    </div>
+  </div>
+
+  <script type="module" src="./scripts/main.js?v=20270101n"></script>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Works &amp; Portfolio | Gravino</title>
+  <meta
+    name="description"
+    content="Curated visual archive across executive presentations, brand systems, packaging, signage and launch campaigns."
+  />
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=switzer@200,300,400,500,600,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/hero.css" />
+  <link rel="stylesheet" href="../styles/sections.css" />
+  <link rel="stylesheet" href="../styles/inner.css?v=20270101m" />
+</head>
+<body class="inner-page">
+  <!-- Minimal Executive Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="../" class="brand-lockup" aria-label="Gravino — Home">
+      <img src="../assets/logo.png" alt="Gravino" class="brand-logo" width="126" height="36" />
+    </a>
+
+    <div class="header-right">
+      <a href="../contact/" class="cta-pill">
+        <span>Start a project</span>
+        <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <nav class="nav-stacked" aria-label="Primary navigation">
+        <a href="../why-gravino/">Why Gravino</a>
+        <a href="../services/">Services</a>
+        <a href="./" class="is-active">Portfolio</a>
+        <a href="../contact/">Contact</a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="../why-gravino/">Why Gravino</a>
+    <a href="../services/">Services</a>
+    <a href="./">Portfolio</a>
+    <a href="../contact/">Contact</a>
+    <a href="../contact/" class="cta-pill drawer-cta">
+      <span>Start a project</span>
+      <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
+
+  <main class="inner-main">
+    <div class="inner-container">
+      <header class="page-hero">
+        <span class="page-eyebrow">Works &amp; Visual Archive</span>
+        <h1 class="page-title">
+          The work, from brief
+          <span class="page-title-accent">to finished piece.</span>
+        </h1>
+        <p class="page-lead">
+          Selected deliverables across investor presentations, brand systems, packaging,
+          wayfinding and launch campaigns. Click any piece to inspect full screen and
+          move through the archive.
+        </p>
+      </header>
+
+      <!-- Category Filters + Live Piece Counter -->
+      <div class="works-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filter works by capability">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="communication" aria-pressed="false">Business Communication</button>
+          <button type="button" class="filter-btn" data-filter="brand" aria-pressed="false">Brand Identity</button>
+          <button type="button" class="filter-btn" data-filter="marketing" aria-pressed="false">Marketing &amp; Growth</button>
+        </div>
+        <span class="works-count" id="worksCount">34 PIECES</span>
+      </div>
+
+      <!-- Pinterest-Style Multi-Column Masonry Grid (swap images in assets/gallery/ anytime) -->
+      <section class="pinterest-masonry" id="pinterestMasonry" aria-label="Works gallery">
+        <!-- Featured Presentations & Documentation (Front & Prominent, Zero-Crop) -->
+        <button type="button" class="pin-card" data-category="communication" data-category-label="Business Communication" data-title="VeloGrid — Corporate Pitch Deck" data-caption="4-slide corporate pitch showcase built for executive alignment and investor clarity.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt="VeloGrid corporate pitch 4-slide showcase" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">VeloGrid Pitch Deck</span><span class="pin-cat">Presentation</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="communication" data-category-label="Business Communication" data-title="AegisCore — Technical Documentation" data-caption="Structured 4-slide technical documentation system designed for clear engineering and board review.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/presentation_portfolio_samples_16x9/02_AegisCore_Technical_Documentation_4_Slide_Showcase.webp" alt="AegisCore technical documentation 4-slide showcase" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">AegisCore Documentation</span><span class="pin-cat">Documentation</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="communication" data-category-label="Business Communication" data-title="Aera — Product Launch Deck" data-caption="Bento-style 4-slide launch presentation crafted for high-impact executive reveals.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/presentation_portfolio_samples_16x9/03_Aera_Product_Launch_Bento_4_Slide_Showcase.webp" alt="Aera product launch bento 4-slide showcase" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Aera Launch Deck</span><span class="pin-cat">Presentation</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="communication" data-category-label="Business Communication" data-title="Pulseform — Brand Strategy Deck" data-caption="4-slide brand strategy showcase uniting positioning, voice and visual direction.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/presentation_portfolio_samples_16x9/04_Pulseform_Brand_Strategy_4_Slide_Showcase.webp" alt="Pulseform brand strategy 4-slide showcase" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Pulseform Strategy Deck</span><span class="pin-cat">Presentation</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="communication" data-category-label="Business Communication" data-title="Novafin — Key Metrics Slide" data-caption="Single-slide executive KPI synthesis engineered for instant boardroom legibility.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/presentation_portfolio_samples_16x9/05_Novafin_Key_Metrics_Single_Slide.webp" alt="Novafin key metrics single slide" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Novafin Metrics Slide</span><span class="pin-cat">Documentation</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="communication" data-category-label="Business Communication" data-title="Executive Presentation — Study 01" data-caption="Bespoke presentation visual layout crafted for senior leadership narratives.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/presentation_portfolio_samples_16x9/Gemini_Generated_Image_2e25d8c49e7ccc1b.webp" alt="Executive presentation showcase study 01" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Presentation Study 01</span><span class="pin-cat">Presentation</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="communication" data-category-label="Business Communication" data-title="Executive Presentation — Study 02" data-caption="Editorial slide architecture combining typography, hierarchy and data clarity.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/presentation_portfolio_samples_16x9/Gemini_Generated_Image_cc95bbcc9e26c8c2.webp" alt="Executive presentation showcase study 02" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Presentation Study 02</span><span class="pin-cat">Presentation</span></div>
+        </button>
+
+        <button
+          type="button"
+          class="pin-card"
+          data-category="communication"
+          data-category-label="Business Communication"
+          data-title="Zylo Executive Deck — Cover"
+          data-caption="Board-ready presentation system designed for intelligent manufacturing leadership."
+        >
+          <div class="pin-media pin-media--16x9">
+            <img src="../assets/gallery/01-deck.webp" alt="Zylo executive presentation cover slide" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta">
+            <span class="pin-title">Zylo Executive Deck</span>
+            <span class="pin-cat">Decks</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="pin-card"
+          data-category="communication"
+          data-category-label="Business Communication"
+          data-title="Investor Narrative — Slide System"
+          data-caption="Modular financial and strategic narrative templates built for rapid executive cycles."
+        >
+          <div class="pin-media pin-media--16x9">
+            <img src="../assets/gallery/09-slide2.webp" alt="Executive narrative slide layout" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta">
+            <span class="pin-title">Strategic Narrative System</span>
+            <span class="pin-cat">Decks</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="pin-card"
+          data-category="marketing"
+          data-category-label="Marketing &amp; Growth"
+          data-title="Pivo — Launch Campaign Key Visual"
+          data-caption="Out-of-home and digital launch campaign poster establishing category distinction."
+        >
+          <div class="pin-media pin-media--4x3">
+            <img src="../assets/gallery/05-poster.webp" alt="Pivo launch campaign poster" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta">
+            <span class="pin-title">Pivo Launch Poster</span>
+            <span class="pin-cat">Campaign</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="pin-card"
+          data-category="brand"
+          data-category-label="Brand Identity"
+          data-title="Zylo — Intelligent Robotics Visual"
+          data-caption="Signature photography and 3D visual language defining next-generation manufacturing."
+        >
+          <div class="pin-media pin-media--16x9">
+            <img src="../assets/gallery/04-industrial.webp" alt="Zylo robotic arm art direction" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta">
+            <span class="pin-title">Zylo Visual World</span>
+            <span class="pin-cat">Brand</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="pin-card"
+          data-category="brand"
+          data-category-label="Brand Identity"
+          data-title="Zylo — Material Motion Texture"
+          data-caption="Precision metallic wave study created for corporate identity collateral and keynotes."
+        >
+          <div class="pin-media pin-media--1x1">
+            <img src="../assets/gallery/07-brand.webp" alt="Zylo brand texture art direction" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta">
+            <span class="pin-title">Zylo Art Direction</span>
+            <span class="pin-cat">Brand</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="pin-card"
+          data-category="communication"
+          data-category-label="Business Communication"
+          data-title="Executive Data &amp; Architecture Slide"
+          data-caption="High-clarity information design turning operational complexity into boardroom decisions."
+        >
+          <div class="pin-media pin-media--16x9">
+            <img src="../assets/gallery/10-slide3.webp" alt="Data synthesis presentation slide" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta">
+            <span class="pin-title">Data Synthesis Deck</span>
+            <span class="pin-cat">Decks</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="pin-card"
+          data-category="marketing"
+          data-category-label="Marketing &amp; Growth"
+          data-title="Zylo — LinkedIn &amp; Social System"
+          data-caption="Always-on B2B social editorial templates built for thought leadership and demand."
+        >
+          <div class="pin-media pin-media--1x1">
+            <img src="../assets/gallery/15-social.webp" alt="Zylo B2B social post design" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta">
+            <span class="pin-title">B2B Social Playbook</span>
+            <span class="pin-cat">Growth</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="pin-card"
+          data-category="marketing"
+          data-category-label="Marketing &amp; Growth"
+          data-title="Pivo — Hospitality &amp; Bar Activation"
+          data-caption="On-premise brand atmosphere, glassware and experiential bar presence."
+        >
+          <div class="pin-media pin-media--16x9">
+            <img src="../assets/gallery/13-bar.webp" alt="Pivo hospitality bar visual" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta">
+            <span class="pin-title">Hospitality Experience</span>
+            <span class="pin-cat">Campaign</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="pin-card"
+          data-category="marketing"
+          data-category-label="Marketing &amp; Growth"
+          data-title="Pivo — Print &amp; OOH Campaign"
+          data-caption="Secondary campaign series highlighting craft story and heritage typography."
+        >
+          <div class="pin-media pin-media--4x5">
+            <img src="../assets/gallery/14-poster2.webp" alt="Pivo secondary campaign poster" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta">
+            <span class="pin-title">Campaign Print Series</span>
+            <span class="pin-cat">Campaign</span>
+          </div>
+        </button>
+
+        <!-- New Portfolio Additions (Zero-Crop Natural Proportions) -->
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Kerala — Destination Visual" data-caption="Editorial travel and cultural campaign artwork.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/Kerala%20copy.webp" alt="Kerala destination campaign visual" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Kerala Campaign</span><span class="pin-cat">Campaign</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Coastal Heritage — Boat" data-caption="Visual storytelling series celebrating regional craft and landscape.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/boat%20copy.webp" alt="Coastal boat visual" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Coastal Heritage</span><span class="pin-cat">Campaign</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Culinary Craft — Fish" data-caption="Art direction and print visual highlighting freshness and provenance.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/Fish%20copy.webp" alt="Culinary fish campaign visual" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Culinary Visual</span><span class="pin-cat">Campaign</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Culinary Craft — Spoon" data-caption="Minimal composition and tactile art direction for food &amp; hospitality.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/Spoon%20copy.webp" alt="Spoon hospitality visual" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Tabletop Art Direction</span><span class="pin-cat">Campaign</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="brand" data-category-label="Brand Identity" data-title="KtoK — Campaign Series" data-caption="Brand storytelling and visual identity across print and digital.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/KtoK%20copy.webp" alt="KtoK campaign visual" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">KtoK Series</span><span class="pin-cat">Brand</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Study UK — Campaign 01" data-caption="Social and digital outreach creative for international education.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/Study_UK1_1.webp" alt="Study UK campaign creative 1" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Study UK — 01</span><span class="pin-cat">Growth</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Study UK — Campaign 02" data-caption="Companion social series built for clarity and conversion.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/Study_UK1_2.webp" alt="Study UK campaign creative 2" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Study UK — 02</span><span class="pin-cat">Growth</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Local Social — Series 01" data-caption="Square-format social creative system for regional growth.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/Local_SL_1.webp" alt="Local social creative 1" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Social Series 01</span><span class="pin-cat">Growth</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Local Social — Series 13" data-caption="Modular brand template built for always-on social publishing.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/Local_SL_13.webp" alt="Local social creative 13" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Social Series 13</span><span class="pin-cat">Growth</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Local Social — Series 24" data-caption="Visual outreach campaign designed for crisp mobile legibility.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/Local_SL_24psd.webp" alt="Local social creative 24" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Social Series 24</span><span class="pin-cat">Growth</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Local Social — Launch 07" data-caption="Product-led social post combining bold typography and craft visuals.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/Local_NEW_07.webp" alt="Local social launch creative 07" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Launch Creative 07</span><span class="pin-cat">Growth</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="brand" data-category-label="Brand Identity" data-title="Portfolio Showcase — 01" data-caption="Brand &amp; visual system artwork from our client archive.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/00dc84_18e36a3deeb9475590b429e76999a939~mv2.avif" alt="Portfolio artwork 1" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Visual Study 01</span><span class="pin-cat">Brand</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Portfolio Showcase — 02" data-caption="Wide-format environmental and campaign visual.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/00dc84_335530e451c94da6a9cdeb5e407225c7~mv2.avif" alt="Portfolio artwork 2" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Wide Format 02</span><span class="pin-cat">Campaign</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="brand" data-category-label="Brand Identity" data-title="Portfolio Showcase — 03" data-caption="Identity application and graphic system study.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/00dc84_57d778688e074607a1e4c45cea9bd020~mv2.avif" alt="Portfolio artwork 3" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Identity Study 03</span><span class="pin-cat">Brand</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="brand" data-category-label="Brand Identity" data-title="Portfolio Showcase — 04" data-caption="Collateral and brand visual exploration.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/00dc84_5aecaaa4d06f42b5ac2d0e9ba777776e~mv2.avif" alt="Portfolio artwork 4" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Identity Study 04</span><span class="pin-cat">Brand</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="brand" data-category-label="Brand Identity" data-title="Portfolio Showcase — 05" data-caption="Structured visual design from concept to delivery.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/00dc84_63225fb94deb43edb239159f7242a97b~mv2.avif" alt="Portfolio artwork 5" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Visual System 05</span><span class="pin-cat">Brand</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="marketing" data-category-label="Marketing &amp; Growth" data-title="Portfolio Showcase — 06" data-caption="Vertical campaign poster and digital outreach visual.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/00dc84_72b892b331ee43928c8dff48bb804709~mv2.avif" alt="Portfolio artwork 6" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Campaign Poster 06</span><span class="pin-cat">Campaign</span></div>
+        </button>
+
+        <button type="button" class="pin-card" data-category="brand" data-category-label="Brand Identity" data-title="Portfolio Showcase — 07" data-caption="Spatial and graphic craft study from our archive.">
+          <div class="pin-media pin-media--natural">
+            <img src="../assets/00dc84_7ccc511b1f044914abd076d520827c2b~mv2.avif" alt="Portfolio artwork 7" loading="lazy" />
+            <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="pin-meta"><span class="pin-title">Visual Study 07</span><span class="pin-cat">Brand</span></div>
+        </button>
+      </section>
+    </div>
+
+    <!-- Bottom CTA Band -->
+    <section class="contact-section" aria-label="Start a project">
+      <div class="contact-inner">
+        <div class="cta-grid">
+          <div>
+            <span class="cta-eyebrow">Private Credentials</span>
+            <h2 class="cta-heading">
+              Need to see confidential
+              <span class="cta-heading-accent">board &amp; IR work?</span>
+            </h2>
+          </div>
+          <div class="cta-right">
+            <p class="cta-copy">
+              Most of our investor decks, annual reports and M&amp;A materials are under NDA.
+              Write to us and we will walk you through redacted samples on a short call.
+            </p>
+            <div class="cta-actions">
+              <a href="../contact/" class="cta-primary-btn">
+                <span>Start a project</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a href="mailto:create@gravino.in" class="cta-email-link">create@gravino.in</a>
+            </div>
+            <p class="cta-assurances">
+              Confidential &nbsp;&middot;&nbsp; NDA available &nbsp;&middot;&nbsp; Copyright transfers to you
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Enlarged Image Lightbox (Next / Previous + Keyboard Navigation) -->
+  <div
+    class="lightbox"
+    id="workLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged artwork viewer"
+    aria-hidden="true"
+  >
+    <div class="lightbox-top">
+      <span class="lightbox-counter" id="lightboxCounter">01 / 16</span>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close enlarged view">
+        <span>Close</span>
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+        &larr;
+      </button>
+      <figure class="lightbox-figure">
+        <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">
+        &rarr;
+      </button>
+    </div>
+
+    <div class="lightbox-bottom">
+      <div>
+        <span class="lightbox-cat" id="lightboxCat">Category</span>
+        <h2 class="lightbox-title" id="lightboxTitle">Title</h2>
+      </div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Executive Footer -->
+  <footer class="site-footer" aria-label="Footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <img src="../assets/logo.png" alt="Gravino" class="footer-brand-logo" width="108" height="30" />
+          <p class="footer-tagline">Where Balance Meets Value</p>
+          <p class="footer-desc">
+            Your embedded partner for business communication, brand identity,
+            marketing and experience.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Pages</h3>
+          <ul class="footer-links">
+            <li><a href="../services/">What we cover</a></li>
+            <li><a href="../why-gravino/">Why Gravino</a></li>
+            <li><a href="./">Portfolio</a></li>
+            <li><a href="../contact/">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:create@gravino.in">create@gravino.in</a></li>
+            <li>Chennai, India</li>
+            <li>US &middot; Europe &middot; Gulf &middot; India</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+            <li><a href="mailto:create@gravino.in?subject=Website%20Issue">Report an issue</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Gravino. All rights reserved.</span>
+        <span>Embedded Business Communications Partner</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/inner.js"></script>
+</body>
+</html>

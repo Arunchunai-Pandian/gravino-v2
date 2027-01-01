@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start a Project | Contact | Gravino</title>
+  <meta
+    name="description"
+    content="Tell us about your deck, report, brand, film or campaign. A senior member of our team replies within a working day."
+  />
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=switzer@200,300,400,500,600,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/hero.css" />
+  <link rel="stylesheet" href="../styles/sections.css" />
+  <link rel="stylesheet" href="../styles/inner.css" />
+</head>
+<body class="inner-page">
+  <header class="site-header" id="siteHeader">
+    <a href="../" class="brand-lockup" aria-label="Gravino — Home">
+      <img src="../assets/logo.png" alt="Gravino" class="brand-logo" width="126" height="36" />
+    </a>
+
+    <div class="header-right">
+      <a href="mailto:create@gravino.in" class="cta-pill">
+        <span>create@gravino.in</span>
+        <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <nav class="nav-stacked" aria-label="Primary navigation">
+        <a href="../why-gravino/">Why Gravino</a>
+        <a href="../services/">Services</a>
+        <a href="../portfolio/">Portfolio</a>
+        <a href="./" class="is-active">Contact</a>
+      </nav>
+
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="../why-gravino/">Why Gravino</a>
+    <a href="../services/">Services</a>
+    <a href="../portfolio/">Portfolio</a>
+    <a href="./">Contact</a>
+  </div>
+
+  <main class="inner-main">
+    <div class="inner-container">
+      <header class="page-hero">
+        <span class="page-eyebrow">Start a Project</span>
+        <h1 class="page-title">
+          Tell us what you are
+          <span class="page-title-accent">working on.</span>
+        </h1>
+        <p class="page-lead">
+          Tell us what it is and when it is due. A senior member of our team replies within
+          one working day with questions, an approach and a clear next step.
+        </p>
+      </header>
+
+      <section class="page-section-band">
+        <div class="contact-page-grid">
+          <!-- Left: Global-Friendly Executive Project Intake Form -->
+          <div class="glass-panel intake-card">
+            <form id="contactForm" novalidate>
+              <!-- Honeypot field for spam protection -->
+              <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true" />
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="nameField">Your name *</label>
+                  <input class="field-input" id="nameField" name="name" type="text" autocomplete="name" placeholder="e.g. Arjun Mehta" required />
+                  <span class="field-error" id="nameErr" aria-live="polite"></span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="companyField">Company <span class="field-optional">(optional)</span></label>
+                  <input class="field-input" id="companyField" name="company" type="text" autocomplete="organization" placeholder="Company or fund name" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="emailField">Work email *</label>
+                  <input class="field-input" id="emailField" name="email" type="email" autocomplete="email" placeholder="name@company.com" required />
+                  <span class="field-error" id="emailErr" aria-live="polite"></span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="phoneField">Phone / WhatsApp <span class="field-optional">(optional)</span></label>
+                  <input class="field-input" id="phoneField" name="phone" type="tel" autocomplete="tel" placeholder="+1 / +44 / +971 / +91" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="serviceField">Primary capability *</label>
+                  <select class="field-select" id="serviceField" name="service" required>
+                    <option value="">Choose the closest fit</option>
+                    <option value="Business Communication">01 · Business Communication (Decks &amp; Reports)</option>
+                    <option value="Brand Identity">02 · Brand Identity &amp; Systems</option>
+                    <option value="Marketing & Growth">03 · Marketing &amp; Growth</option>
+                    <option value="Experience & Engagement">04 · Experience, Film &amp; 3D</option>
+                    <option value="Embedded Retainer">Ongoing Embedded Retainer</option>
+                  </select>
+                  <span class="field-error" id="serviceErr" aria-live="polite"></span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="timelineField">Target timeline *</label>
+                  <select class="field-select" id="timelineField" name="timeline" required>
+                    <option value="">Choose a rough timeline</option>
+                    <option value="Urgent (1-2 weeks)">Urgent (1–2 weeks)</option>
+                    <option value="This month">Within a month</option>
+                    <option value="This quarter">This quarter</option>
+                    <option value="Ongoing retainer">Ongoing / retainer</option>
+                  </select>
+                  <span class="field-error" id="timelineErr" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="currency-bar">
+                  <label class="field-label" for="budgetField">Indicative budget <span class="field-optional">(optional)</span></label>
+                  <div class="currency-toggle" role="group" aria-label="Budget currency">
+                    <button type="button" class="is-active" data-currency="USD">USD</button>
+                    <button type="button" data-currency="INR">INR</button>
+                  </div>
+                </div>
+                <select class="field-select" id="budgetField" name="budget">
+                  <option value="">Select an indicative range</option>
+                  <option value="Under $5,000">Under $5,000</option>
+                  <option value="$5,000 – $15,000">$5,000 – $15,000</option>
+                  <option value="$15,000 – $35,000">$15,000 – $35,000</option>
+                  <option value="$35,000+">$35,000+</option>
+                  <option value="Monthly Retainer">Monthly Retainer</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="detailsField">About your project *</label>
+                <textarea
+                  class="field-textarea"
+                  id="detailsField"
+                  name="details"
+                  placeholder="What are you building, who is the audience (board, investors, market), and when does it need to land?"
+                  required
+                ></textarea>
+                <span class="field-error" id="detailsErr" aria-live="polite"></span>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="cta-primary-btn">
+                  <span>Send project brief</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </button>
+                <span class="trusted-note">Confidential &middot; NDA signed before you share files</span>
+              </div>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Right: What Happens Next & Terms Up Front -->
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <aside class="glass-panel exec-card">
+              <span class="page-eyebrow">What Happens Next</span>
+              <ol class="next-steps-list">
+                <li>
+                  <span class="step-num">01</span>
+                  <div>
+                    <h3>Senior reply within one working day</h3>
+                    <p>No account-manager handoffs. A partner reads your brief and responds with focused questions.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">02</span>
+                  <div>
+                    <h3>A short, practical conversation</h3>
+                    <p>We align on audience, deadlines, confidential materials and NDA if required.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">03</span>
+                  <div>
+                    <h3>Clear approach &amp; fixed scope</h3>
+                    <p>A defined project proposal when scope is clear, or a monthly retainer when work is continuous.</p>
+                  </div>
+                </li>
+              </ol>
+            </aside>
+
+            <aside class="glass-panel exec-card">
+              <span class="page-eyebrow">Direct &amp; Terms Up Front</span>
+              <p style="margin-bottom:14px;">
+                Prefer email? Write directly to
+                <a href="mailto:create@gravino.in" class="cta-email-link">create@gravino.in</a>.
+              </p>
+              <p style="font-size:13.5px; color:var(--ink-muted);">
+                Chennai, India &middot; Serving US, Europe, Gulf &amp; India.<br />
+                Sending an enquiry commits you to nothing. Files and full copyright transfer to you on completion.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" aria-label="Footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <img src="../assets/logo.png" alt="Gravino" class="footer-brand-logo" width="108" height="30" />
+          <p class="footer-tagline">Where Balance Meets Value</p>
+          <p class="footer-desc">
+            Your embedded partner for business communication, brand identity,
+            marketing and experience.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Pages</h3>
+          <ul class="footer-links">
+            <li><a href="../services/">What we cover</a></li>
+            <li><a href="../why-gravino/">Why Gravino</a></li>
+            <li><a href="../portfolio/">Portfolio</a></li>
+            <li><a href="./">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:create@gravino.in">create@gravino.in</a></li>
+            <li>Chennai, India</li>
+            <li>US &middot; Europe &middot; Gulf &middot; India</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+            <li><a href="mailto:create@gravino.in?subject=Website%20Issue">Report an issue</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Gravino. All rights reserved.</span>
+        <span>Embedded Business Communications Partner</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/inner.js"></script>
+</body>
+</html>
