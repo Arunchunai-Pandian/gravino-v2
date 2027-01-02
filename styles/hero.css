@@ -626,17 +626,19 @@ body.is-ready .reveal-delay-4 { transition-delay: 0.40s; }
   font-variant-numeric: tabular-nums;
   line-height: 1;
   flex-shrink: 0;
-  border: 1px solid rgba(13, 16, 23, 0.28);
-  color: var(--ink-primary);
-  background: rgba(255, 255, 255, 0.36);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: none;
+  color: #ffffff;
+  background: var(--ink-primary);
 }
 
-.cap-circle--1 { border-color: rgba(37, 76, 232, 0.45); color: var(--brand-blue); }
-.cap-circle--2 { border-color: rgba(139, 82, 255, 0.45); color: var(--brand-purple); }
-.cap-circle--3 { border-color: rgba(15, 148, 122, 0.45); color: var(--brand-green); }
-.cap-circle--4 { border-color: rgba(13, 16, 23, 0.32); color: var(--ink-primary); }
+.cap-circle--1,
+.cap-circle--2,
+.cap-circle--3,
+.cap-circle--4 {
+  border-color: transparent;
+  color: #ffffff;
+  background: var(--ink-primary);
+}
 
 .cap-row--1 .cap-circle {
   width: clamp(32px, 2.85vw, 44px);
