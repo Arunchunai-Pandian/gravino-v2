@@ -307,8 +307,8 @@ body.inner-page.is-scrolled .site-header {
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  background: rgba(10, 12, 18, 0.92);
+  z-index: 320;
+  background: rgba(8, 10, 16, 0.96);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   display: flex;

@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let inPresentation = false;
     if (presSection) {
       const pRect = presSection.getBoundingClientRect();
-      inPresentation = pRect.top <= 72 && pRect.bottom > 110;
+      inPresentation = pRect.top <= 84 && pRect.bottom > 84;
       if (!inPresentation && presLevel3Video && !presLevel3Video.paused) {
         presLevel3Video.pause();
       }

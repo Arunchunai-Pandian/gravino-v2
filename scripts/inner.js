@@ -215,24 +215,51 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Attempt posting to /send.php (live cPanel), gracefully confirm on local static preview
+      // Attempt posting to /send.php (cPanel hosting). On static hosts like Vercel where PHP
+      // is unavailable, honestly open a pre-filled email draft and show a clear fallback message.
       const payload = Object.fromEntries(new FormData(contactForm).entries());
+      let sentViaServer = false;
       try {
-        await fetch('/send.php', {
+        const res = await fetch('/send.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         });
+        sentViaServer = res.ok;
       } catch (_) {
-        // Static localhost preview does not execute PHP; show crisp confirmation state
+        sentViaServer = false;
       }
 
       if (statusBox) {
-        statusBox.textContent =
-          'Thank you — your brief has been received. A senior member of our team replies within one working day.';
+        if (sentViaServer) {
+          statusBox.textContent =
+            'Thank you — your brief has been received. A senior member of our team replies within one working day.';
+          contactForm.reset();
+        } else {
+          const subject = encodeURIComponent(
+            `Project Brief: ${payload.service || 'Gravino Inquiry'} — ${payload.company || payload.name || ''}`
+          );
+          const bodyLines = [
+            `Name: ${payload.name || ''}`,
+            `Company: ${payload.company || ''}`,
+            `Work Email: ${payload.email || ''}`,
+            `Phone / WhatsApp: ${payload.phone || ''}`,
+            `Capability: ${payload.service || ''}`,
+            `Timeline: ${payload.timeline || ''}`,
+            `Indicative Budget: ${payload.budget || ''}`,
+            '',
+            'About the project:',
+            payload.details || '',
+          ];
+          const mailtoUrl = `mailto:create@gravino.in?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+          statusBox.innerHTML =
+            'Our email server is not connected on this preview link yet. ' +
+            `Please <a href="${mailtoUrl}" style="text-decoration:underline;font-weight:600;">click here to send your pre-filled brief via email</a> ` +
+            'to <strong>create@gravino.in</strong> — a partner replies within one working day.';
+          window.location.href = mailtoUrl;
+        }
         statusBox.classList.add('is-visible');
       }
-      contactForm.reset();
     });
   }
 });

@@ -8,29 +8,29 @@
    Header Auto-Invert Over Black Gallery Section
    ========================================================================== */
 
-body.header-dark .brand-logo {
+body.header-dark .site-header .brand-logo {
   filter: none; /* Official logo.png is pure white-on-transparent */
 }
 
-body.header-dark .cta-pill {
-  color: #f6f7fb;
-  border-bottom-color: rgba(246, 247, 251, 0.55);
+body.header-dark .site-header .cta-pill {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.72);
 }
 
-body.header-dark .cta-pill:hover {
+body.header-dark .site-header .cta-pill:hover {
   color: #a5b4fc;
 }
 
-body.header-dark .nav-stacked a {
-  color: rgba(246, 247, 251, 0.58);
+body.header-dark .site-header .nav-stacked a {
+  color: rgba(255, 255, 255, 0.84);
 }
 
-body.header-dark .nav-stacked a:hover,
-body.header-dark .nav-stacked a.is-active {
+body.header-dark .site-header .nav-stacked a:hover,
+body.header-dark .site-header .nav-stacked a.is-active {
   color: #ffffff;
 }
 
-body.header-dark .nav-stacked a::after {
+body.header-dark .site-header .nav-stacked a::after {
   background-color: #ffffff;
 }
 
@@ -1178,8 +1178,8 @@ body.lightbox-open .marquee-track {
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  background: rgba(10, 12, 18, 0.92);
+  z-index: 320;
+  background: rgba(8, 10, 16, 0.96);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   display: flex;
