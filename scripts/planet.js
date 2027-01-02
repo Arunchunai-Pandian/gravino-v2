@@ -1040,7 +1040,7 @@ export class GlassPlanetEngine {
     // Fade planet canvas + frosted blur cleanly out once scrolling into Gallery Marquee
     const vis = 1.0 - smoothstep(0.0, 1.0, this.currentExitFade);
     if (document.body.classList.contains('is-ready')) {
-      this.canvas.style.opacity = vis < 0.995 ? vis.toFixed(3) : '';
+      this.canvas.style.opacity = vis.toFixed(3);
     }
 
     const s = this.currentScroll;
@@ -1106,7 +1106,7 @@ export class GlassPlanetEngine {
       this.blurEl.style.transform = `translate3d(${(screenX - diameterPx * 0.5).toFixed(1)}px, ${(screenY - diameterPx * 0.5).toFixed(1)}px, 0)`;
       const blurVis = isCompact && sec2 > 0.2 ? Math.max(0, 1 - sec2) * vis : vis;
       if (document.body.classList.contains('is-ready')) {
-        this.blurEl.style.opacity = blurVis < 0.995 ? blurVis.toFixed(3) : '';
+        this.blurEl.style.opacity = blurVis.toFixed(3);
       }
     }
 

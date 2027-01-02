@@ -49,6 +49,7 @@
 
 body.is-ready .planet-glass-blur {
   opacity: 1;
+  transition: none;
 }
 
 /* Fixed Full-Viewport 3D Glass Planet Stage — floats above hero type & overlaps Section 2 card corner */
@@ -66,6 +67,7 @@ body.is-ready .planet-glass-blur {
 
 body.is-ready #planet-canvas {
   opacity: 1;
+  transition: none;
 }
 
 /* Synchronous measurement helper: strips reveal transforms cleanly for 1 layout read */
