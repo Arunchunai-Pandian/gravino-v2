@@ -1075,8 +1075,8 @@ export class GlassPlanetEngine {
     const floatY = Math.sin(elapsed * 1.15) * floatAmp;
 
     const heroOffsetY = -baseSlotRadius * 0.16;
-    const stage2X = 0;
-    const stage2Y = 0.03;
+    const stage2X = isCompact ? 0 : worldW * 0.075;
+    const stage2Y = isCompact ? 0.04 : 0.065;
     // Seated right below the left heading/lead and poised cleanly near the bottom-left of the card
     const dockX = isCompact ? 0 : -worldW * 0.295;
     const dockY = isCompact ? -worldH * 0.36 : -worldH * 0.185;
