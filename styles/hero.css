@@ -531,7 +531,7 @@ body.is-ready .reveal-delay-4 { transition-delay: 0.40s; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(112px, 14vh, 148px) var(--gutter) clamp(26px, 4.2vh, 52px);
+  padding: clamp(148px, 18.5vh, 192px) var(--gutter) clamp(26px, 4.2vh, 52px);
   opacity: 0;
   will-change: opacity, transform;
 }
@@ -600,10 +600,48 @@ body.is-ready .reveal-delay-4 { transition-delay: 0.40s; }
 
 .cap-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: nowrap;
   gap: clamp(18px, 2.8vw, 44px);
   line-height: 0.94;
+}
+
+.cap-item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1.15vw, 18px);
+  flex-shrink: 0;
+}
+
+.cap-circle {
+  width: clamp(28px, 2.4vw, 38px);
+  height: clamp(28px, 2.4vw, 38px);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: clamp(12px, 0.98vw, 15px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  flex-shrink: 0;
+  border: 1px solid rgba(13, 16, 23, 0.28);
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cap-circle--1 { border-color: rgba(37, 76, 232, 0.45); color: var(--brand-blue); }
+.cap-circle--2 { border-color: rgba(139, 82, 255, 0.45); color: var(--brand-purple); }
+.cap-circle--3 { border-color: rgba(15, 148, 122, 0.45); color: var(--brand-green); }
+.cap-circle--4 { border-color: rgba(13, 16, 23, 0.32); color: var(--ink-primary); }
+
+.cap-row--1 .cap-circle {
+  width: clamp(32px, 2.85vw, 44px);
+  height: clamp(32px, 2.85vw, 44px);
+  font-size: clamp(13px, 1.1vw, 17px);
 }
 
 .cap-row--2 {
@@ -619,15 +657,15 @@ body.is-ready .reveal-delay-4 { transition-delay: 0.40s; }
 }
 
 .cap-row--1 .cap-big {
-  font-size: clamp(32px, 6.2vw, 94px);
+  font-size: clamp(30px, 5.95vw, 90px);
 }
 
 .cap-row--2 .cap-big {
-  font-size: clamp(24px, 4.35vw, 66px);
+  font-size: clamp(22px, 4.15vw, 62px);
 }
 
 .cap-row--3 .cap-big {
-  font-size: clamp(24px, 4.35vw, 66px);
+  font-size: clamp(22px, 4.15vw, 62px);
 }
 
 .cap-big--ink {
