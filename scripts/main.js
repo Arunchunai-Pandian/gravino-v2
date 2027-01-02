@@ -1,5 +1,5 @@
 import { AtmosphericBackground } from './background.js';
-import { GlassPlanetEngine } from './planet.js?v=20270102c';
+import { GlassPlanetEngine } from './planet.js?v=20270102f';
 import { SectionLockScroller } from './scroller.js';
 
 function clamp(v, min, max) {

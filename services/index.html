@@ -35,11 +35,11 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="../styles/tokens.css" />
-  <link rel="stylesheet" href="../styles/hero.css" />
-  <link rel="stylesheet" href="../styles/sections.css" />
-  <link rel="stylesheet" href="../styles/inner.css" />
-  <link rel="stylesheet" href="../styles/services-page.css?v=20270101j" />
+  <link rel="stylesheet" href="../styles/tokens.css?v=20270102d" />
+  <link rel="stylesheet" href="../styles/hero.css?v=20270102d" />
+  <link rel="stylesheet" href="../styles/sections.css?v=20270102e" />
+  <link rel="stylesheet" href="../styles/inner.css?v=20270102d" />
+  <link rel="stylesheet" href="../styles/services-page.css?v=20270102d" />
 
   <script type="importmap">
     {
@@ -52,7 +52,7 @@
 <body class="services-page inner-page">
   <header class="site-header" id="siteHeader">
     <a href="../" class="brand-lockup" aria-label="Gravino — Home">
-      <img src="../assets/logo.png" alt="Gravino" class="brand-logo" width="126" height="36" />
+      <img src="../assets/logo.png" alt="Gravino" class="brand-logo" width="126" height="36"  decoding="async" />
     </a>
 
     <div class="header-right">
@@ -93,27 +93,133 @@
 
   <main>
     <!-- ====================================================================
-         SECTION 1: FULL-SCREEN LOUVERED GLASS HERO + PLANET & 4 PASTEL MOONS
+         SECTION 1: LOUVERED PATTERNED HERO — STATIC 3D GLASS SCREEN (MOVING GALLERY) + SEATED WOMAN
          ==================================================================== -->
     <section class="srv-section srv-hero" id="servicesHero" aria-label="What We Cover">
-      <!-- Interactive Horizontal Louvered Glass Background -->
-      <canvas class="srv-hero-bg-canvas" id="servicesHeroBgCanvas" aria-hidden="true"></canvas>
+      <!-- Previous Version Interactive Horizontal Louvered Glass Patterned Background -->
+      <canvas class="srv-hero-bg-canvas" id="servicesHeroBg" aria-hidden="true"></canvas>
 
-      <!-- Hero Editorial Typography (z-index: 8) -->
-      <div class="srv-hero-inner">
+      <!-- Left Editorial Column (Cleanly Positioned Beside the Floating Screen) -->
+      <div class="srv-hero-header">
         <span class="srv-hero-eyebrow">What We Cover</span>
         <h1 class="srv-hero-title">
           Four capabilities,<br />
-          <strong>one embedded partner.</strong>
+          <strong>one embedded<br />partner.</strong>
         </h1>
         <p class="srv-hero-lead">
-          The same senior team across every format, so nothing is lost between the board
-          deck, the annual report, the brand system and the launch campaign.
+          The same people across every format, from the board deck to the launch film.
         </p>
       </div>
 
-      <!-- Homepage Hero Frosted Glass Planet + 4 Ring-Free Pastel Moons on Right (z-index: 14) -->
-      <canvas class="srv-planet-canvas" id="servicesPlanetCanvas" aria-hidden="true"></canvas>
+      <!-- Full-Width Spatial Scene: Enlarged Static 3D Glass Screen (Center-Right) + Woman Viewing It (Bottom-Right Foreground) -->
+      <div class="srv-studio-scene">
+        <!-- Seated Woman in Minimalist White Wireframe Chair (Bottom-Right Foreground, Slightly Overlapping Lower-Right Corner of Screen) -->
+        <div class="srv-studio-woman" aria-hidden="true">
+          <img
+            src="../assets/services-woman-chair.webp?v=20270102o"
+            alt=""
+            class="srv-woman-img"
+            width="640"
+            height="728"
+           decoding="async" />
+        </div>
+
+        <!-- Compact Static 3D-Tilted Translucent Frosted-Glass Screen (Zero Text Chrome — Pure Design Tiles Gliding Smoothly Inside) -->
+        <div class="srv-spatial-viewport">
+          <div class="srv-spatial-board">
+            <div class="srv-spatial-shadow" aria-hidden="true"></div>
+
+            <div class="srv-spatial-glass">
+              <!-- 2 Continuous Horizontal Moving Portfolio Design Rows (Zero Outer Frames, Zero Captions) -->
+              <div class="srv-gallery-stream">
+                <!-- Row 1: Presentations, Decks & Documentation -->
+                <div class="srv-stream-row srv-stream-row--1">
+                  <div class="srv-stream-track">
+                    <!-- Group A -->
+                    <div class="srv-stream-group">
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/05_Novafin_Key_Metrics_Single_Slide.webp" alt="Novafin key metrics slide"  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt="VeloGrid corporate pitch"  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/02_AegisCore_Technical_Documentation_4_Slide_Showcase.webp" alt="AegisCore documentation"  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/03_Aera_Product_Launch_Bento_4_Slide_Showcase.webp" alt="Aera launch deck"  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/04_Pulseform_Brand_Strategy_4_Slide_Showcase.webp" alt="Pulseform brand strategy"  decoding="async" />
+                      </div>
+                    </div>
+                    <!-- Group B (Seamless Loop Duplicate) -->
+                    <div class="srv-stream-group" aria-hidden="true">
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/05_Novafin_Key_Metrics_Single_Slide.webp" alt=""  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt=""  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/02_AegisCore_Technical_Documentation_4_Slide_Showcase.webp" alt=""  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/03_Aera_Product_Launch_Bento_4_Slide_Showcase.webp" alt=""  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/04_Pulseform_Brand_Strategy_4_Slide_Showcase.webp" alt=""  decoding="async" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 2: Documentation, Strategy & Executive Decks (All True 16:9 — Zero Cropping) -->
+                <div class="srv-stream-row srv-stream-row--2">
+                  <div class="srv-stream-track">
+                    <!-- Group A -->
+                    <div class="srv-stream-group">
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/Gemini_Generated_Image_2e25d8c49e7ccc1b.webp" alt="Veridian fintech briefing"  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/gallery/09-slide2.webp" alt="Zylo strategy slide"  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/Gemini_Generated_Image_cc95bbcc9e26c8c2.webp" alt="Kinetix MedTech architecture report"  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/gallery/10-slide3.webp" alt="Zylo industry intelligence slide"  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/gallery/01-deck.webp" alt="Zylo keynote cover"  decoding="async" />
+                      </div>
+                    </div>
+                    <!-- Group B (Seamless Loop Duplicate) -->
+                    <div class="srv-stream-group" aria-hidden="true">
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/Gemini_Generated_Image_2e25d8c49e7ccc1b.webp" alt=""  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/gallery/09-slide2.webp" alt=""  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/presentation_portfolio_samples_16x9/Gemini_Generated_Image_cc95bbcc9e26c8c2.webp" alt=""  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/gallery/10-slide3.webp" alt=""  decoding="async" />
+                      </div>
+                      <div class="srv-g-tile">
+                        <img src="../assets/gallery/01-deck.webp" alt=""  decoding="async" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="srv-hero-bottom">
         <button type="button" class="scroll-cue" data-jump="cap-0" aria-label="Scroll to Business Communication">
@@ -321,14 +427,6 @@
         <div class="footer-inner">
           <div class="footer-grid">
             <div>
-              <img src="../assets/logo.png" alt="Gravino" class="footer-brand-logo" width="108" height="30" />
-              <p class="footer-tagline">Where Balance Meets Value</p>
-              <p class="footer-desc">
-                Your embedded partner for business communication, brand identity,
-                marketing and experience.
-              </p>
-            </div>
-            <div>
               <h3 class="footer-col-title">Pages</h3>
               <ul class="footer-links">
                 <li><a href="./">What we cover</a></li>
@@ -353,6 +451,20 @@
                 <li><a href="mailto:create@gravino.in?subject=Website%20Issue">Report an issue</a></li>
               </ul>
             </div>
+            <div class="footer-brand-col">
+              <a href="../" class="footer-brand-mark" aria-label="Gravino — Home">
+                <img src="../assets/logo-grav.png" alt="Grav" class="footer-logo-grav" width="138" height="96"  decoding="async" />
+                <span class="footer-planet-slot">
+                  <canvas class="footer-planet-canvas" width="240" height="240" aria-hidden="true"></canvas>
+                  <img src="../assets/logo-ino-dark.png" alt="ino" class="footer-logo-ino" width="96" height="96"  decoding="async" />
+                </span>
+              </a>
+              <p class="footer-tagline">Where Balance Meets Value</p>
+              <p class="footer-desc">
+                Your embedded partner for business communication, brand identity,
+                marketing and experience.
+              </p>
+            </div>
           </div>
           <div class="footer-bottom">
             <span>&copy; 2027 Gravino. All rights reserved.</span>
@@ -363,6 +475,7 @@
     </div>
   </main>
 
-  <script type="module" src="../scripts/services-page.js"></script>
+  <script type="module" src="../scripts/services-page.js?v=20270102t"></script>
+  <script type="module" src="../scripts/footer-planet.js?v=20270102b"></script>
 </body>
 </html>

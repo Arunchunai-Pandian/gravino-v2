@@ -26,9 +26,21 @@
   --brand-green: #0f947a;      /* 2% Precision accent — Growth, ESG & live status */
   --brand-green-mist: #6ec8b8;
 
+  /* Unified Brand Gradients (Headings & Accents) */
+  --gradient-brand: linear-gradient(95deg, var(--brand-purple) 0%, var(--brand-blue) 62%, var(--brand-green) 100%);
+  --gradient-brand-dark: linear-gradient(96deg, #b088ff 0%, #6894ff 52%, #3cd4b8 100%);
+
   /* Typography */
   --font-display: 'Switzer', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Global Editorial Eyebrow Tokens (Consistent Across All 7 Pages) */
+  --eyebrow-size: 11px;
+  --eyebrow-weight: 600;
+  --eyebrow-tracking: 0.16em;
+  --eyebrow-line-w: 20px;
+  --eyebrow-line-h: 1.5px;
+  --eyebrow-gap: 10px;
 
   /* Layout & Spacing */
   --gutter: clamp(24px, 3.6vw, 56px);

@@ -1,5 +1,5 @@
 import { SectionLockScroller } from './scroller.js';
-import { mountEmbeddedFlutedCards } from './embedded-fluted.js?v=20270101l';
+import { mountEmbeddedGlasses } from './embedded-glasses.js?v=20270102h';
 import { mountWhereWeFitStage } from './where-fit-bg.js';
 
 /**
@@ -17,11 +17,69 @@ document.addEventListener('DOMContentLoaded', () => {
   const tileGrid = document.getElementById('whyTileGrid');
   const cursorGlow = document.getElementById('whyCursorGlow');
   const aurora = document.getElementById('whyAurora');
+  const whyLaptop = document.getElementById('whyLaptop');
+  const whyLaptopScreen = document.getElementById('whyLaptopScreen');
+  const whySlides = Array.from(document.querySelectorAll('.why-laptop-slide'));
+  const whySlideDots = Array.from(document.querySelectorAll('.why-slide-dot'));
+  const whyHandLeftLayers = [
+    document.getElementById('whyHandLeftBack'),
+    document.getElementById('whyHandLeftFront'),
+  ].filter(Boolean);
+  const whyHandRightLayers = [
+    document.getElementById('whyHandRightBack'),
+    document.getElementById('whyHandRightFront'),
+  ].filter(Boolean);
   const scrollRailFill = document.getElementById('scrollRailFill');
 
+  // Smooth auto-playing single-slide presentation deck inside the floating MacBook
+  if (whySlides.length > 1) {
+    let slideIdx = 0;
+    let slideTimer = null;
+
+    const showSlide = (nextIdx) => {
+      const target = ((nextIdx % whySlides.length) + whySlides.length) % whySlides.length;
+      if (target === slideIdx) return;
+      const prev = slideIdx;
+      slideIdx = target;
+
+      whySlides.forEach((img, i) => {
+        img.classList.remove('is-active', 'is-exiting');
+        if (i === prev) img.classList.add('is-exiting');
+        if (i === target) img.classList.add('is-active');
+      });
+      whySlideDots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === target);
+      });
+    };
+
+    const restartAutoplay = () => {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => showSlide(slideIdx + 1), 3200);
+    };
+
+    whySlideDots.forEach((dot, idx) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showSlide(idx);
+        restartAutoplay();
+      });
+    });
+
+    if (whyLaptopScreen) {
+      whyLaptopScreen.addEventListener('click', () => {
+        showSlide(slideIdx + 1);
+        restartAutoplay();
+      });
+    }
+
+    restartAutoplay();
+  }
+
   const embeddedTrack = document.getElementById('embedded');
-  const embeddedCards = Array.from(document.querySelectorAll('.embedded-card'));
-  const embeddedCounter = document.getElementById('embeddedCounter');
+  const embeddedTopics = Array.from(document.querySelectorAll('.embedded-topic'));
+  const embeddedBodies = Array.from(document.querySelectorAll('.embedded-body-copy'));
+  const embeddedGlassesStage = document.getElementById('embeddedGlassesStage');
+  const embeddedGlassesCanvas = document.getElementById('embeddedGlassesCanvas');
 
   const whereWeFit = document.getElementById('where-we-fit');
   const whereFitCanvas = document.getElementById('whereFitCanvas');
@@ -84,6 +142,17 @@ document.addEventListener('DOMContentLoaded', () => {
         aurora.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0)`;
       }
 
+      // Mild depth parallax synced identically across back & front hand layers
+      const px = (lastX - heroRect.left) / Math.max(1, heroRect.width) - 0.5;
+      const py = (lastY - heroRect.top) / Math.max(1, heroRect.height) - 0.5;
+      if (whyLaptop) {
+        whyLaptop.style.transform = `translate3d(${(px * 10).toFixed(1)}px, ${(-14 + py * 7).toFixed(1)}px, 0)`;
+      }
+      const leftTf = `translate3d(${(px * 14).toFixed(1)}px, ${(py * 10).toFixed(1)}px, 0)`;
+      const rightTf = `translate3d(${(px * 18).toFixed(1)}px, ${(py * 12).toFixed(1)}px, 0)`;
+      whyHandLeftLayers.forEach((el) => { el.style.transform = leftTf; });
+      whyHandRightLayers.forEach((el) => { el.style.transform = rightTf; });
+
       for (let i = 0; i < tileRects.length; i++) {
         const item = tileRects[i];
         const dx = lastX - item.cx;
@@ -130,6 +199,9 @@ document.addEventListener('DOMContentLoaded', () => {
     hero.addEventListener('pointerleave', () => {
       hero.classList.remove('has-cursor');
       if (aurora) aurora.style.transform = '';
+      if (whyLaptop) whyLaptop.style.transform = '';
+      whyHandLeftLayers.forEach((el) => { el.style.transform = ''; });
+      whyHandRightLayers.forEach((el) => { el.style.transform = ''; });
       tiles.forEach((el) => {
         el.classList.remove('is-hot', 'is-near');
         el.style.transform = '';
@@ -138,35 +210,48 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------------------
-  // 3. "What Embedded Means" — 4 Rounded Fluted-Glass Cards (Hover + Scroll + Click)
+  // 3. "What Embedded Means" — Typography Stack + 4 Floating Three.js Glass Plates
   // -------------------------------------------------------------------------
-  const embeddedFluted = embeddedTrack && embeddedCards.length
-    ? mountEmbeddedFlutedCards(embeddedTrack, embeddedCards)
-    : null;
   let activeEmbeddedIdx = 0;
   let lastScrollEmbeddedIdx = -1;
   let ignoreHoverUntil = 0;
+  let embeddedGlasses = null;
 
   const setEmbeddedIndex = (index) => {
-    const clamped = Math.max(0, Math.min(embeddedCards.length - 1, index));
-    if (clamped === activeEmbeddedIdx && embeddedCards[clamped]?.classList.contains('is-active')) {
+    const clamped = Math.max(0, Math.min(embeddedTopics.length - 1, index));
+    if (clamped === activeEmbeddedIdx && embeddedTopics[clamped]?.classList.contains('is-active')) {
       return;
     }
     activeEmbeddedIdx = clamped;
 
-    embeddedCards.forEach((card, i) => {
+    embeddedTopics.forEach((topic, i) => {
       const isAct = i === clamped;
-      card.classList.toggle('is-active', isAct);
-      card.setAttribute('aria-pressed', String(isAct));
+      topic.classList.toggle('is-active', isAct);
+      const btn = topic.querySelector('.embedded-topic-btn');
+      if (btn) btn.setAttribute('aria-pressed', String(isAct));
     });
 
-    if (embeddedCounter) {
-      embeddedCounter.textContent = `${String(clamped + 1).padStart(2, '0')} / 04`;
-    }
-    if (embeddedFluted) {
-      embeddedFluted.setActive(clamped);
+    embeddedBodies.forEach((bodyEl, i) => {
+      bodyEl.classList.toggle('is-active', i === clamped);
+    });
+
+    if (embeddedGlasses) {
+      embeddedGlasses.setActive(clamped);
     }
   };
+
+  if (embeddedGlassesCanvas && embeddedGlassesStage) {
+    embeddedGlasses = mountEmbeddedGlasses(embeddedGlassesCanvas, embeddedGlassesStage, {
+      onSelect: (idx) => {
+        setEmbeddedIndex(idx);
+        if (scroller && window.innerWidth > 1024) {
+          lastScrollEmbeddedIdx = idx;
+          ignoreHoverUntil = performance.now() + 980;
+          scroller.goToId(`embedded-${idx}`, 920);
+        }
+      },
+    });
+  }
 
   // -------------------------------------------------------------------------
   // 3B. "02 · Where We Fit" — Three.js Dark Stage & 3 Fluted Glass-Morph Shades
@@ -300,27 +385,23 @@ document.addEventListener('DOMContentLoaded', () => {
     onUpdate: (y, activeIdx) => updateProgress(y, activeIdx),
   });
 
-  // Hovering, focusing, or clicking any rounded card immediately highlights it & reveals its fluted art + body
-  embeddedCards.forEach((card, idx) => {
-    card.addEventListener('pointerenter', () => {
-      if (performance.now() < ignoreHoverUntil) return;
+  // Hovering, focusing, or clicking any topic highlights it, swaps body text, and lights up its glass plate
+  embeddedTopics.forEach((topic, idx) => {
+    const btn = topic.querySelector('.embedded-topic-btn');
+    if (!btn) return;
+    btn.addEventListener('pointerenter', () => {
+      if (performance.now() < ignoreHoverUntil || (scroller && scroller.isAnimating)) return;
       setEmbeddedIndex(idx);
     });
-    card.addEventListener('focus', () => {
+    btn.addEventListener('focus', () => {
       setEmbeddedIndex(idx);
     });
-    card.addEventListener('click', () => {
+    btn.addEventListener('click', () => {
       setEmbeddedIndex(idx);
       if (window.innerWidth > 1024) {
         lastScrollEmbeddedIdx = idx;
         ignoreHoverUntil = performance.now() + 980;
         scroller.goToId(`embedded-${idx}`, 920);
-      }
-    });
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        setEmbeddedIndex(idx);
       }
     });
   });

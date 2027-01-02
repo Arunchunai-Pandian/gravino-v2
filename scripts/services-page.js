@@ -1,10 +1,10 @@
 import { SectionLockScroller } from './scroller.js';
-import { mountServicesHero } from './services-hero.js';
+import { mountServicesHero } from './services-hero.js?v=20270102t';
 
 /**
  * Gravino v2 — Services Page Controller
- *  - Mounts interactive horizontal louvered Hero + STATIC thick 3D glass tube
- *    (with projected frosted blur mask over Hero text & flowing internal gradient)
+ *  - Mounts interactive horizontal louvered glass patterned background behind
+ *    the static 3D frosted-glass portfolio screen and seated foreground woman
  *  - Locks desktop scrolling cleanly across:
  *      Stop 0: Full-screen Services Hero
  *      Stops 1-4: ONE single STATIC 100vh capabilities frame where ONLY the
@@ -13,10 +13,14 @@ import { mountServicesHero } from './services-hero.js';
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const hero = document.getElementById('servicesHero');
-  const bgCanvas = document.getElementById('servicesHeroBgCanvas');
-  const planetCanvas = document.getElementById('servicesPlanetCanvas');
   const scrollRailFill = document.getElementById('scrollRailFill');
+
+  // Mount interactive horizontal louvered patterned background on Hero
+  const heroEl = document.getElementById('servicesHero');
+  const heroBgCanvas = document.getElementById('servicesHeroBg');
+  if (heroEl && heroBgCanvas) {
+    mountServicesHero(heroEl, heroBgCanvas);
+  }
 
   const capTrack = document.getElementById('capabilities');
   const capPanels = Array.from(document.querySelectorAll('.srv-cap-panel'));
@@ -24,10 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const stepBtns = Array.from(document.querySelectorAll('.srv-step-btn'));
   const stepLabel = document.getElementById('srvStepLabel');
   const closingSection = document.getElementById('servicesContact');
-
-  if (hero && bgCanvas && planetCanvas) {
-    mountServicesHero(hero, bgCanvas, planetCanvas);
-  }
 
   // Switch active capability inside the static 100vh stage (ONLY text moves!)
   let activeCap = 0;

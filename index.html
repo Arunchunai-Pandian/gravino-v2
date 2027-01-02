@@ -36,10 +36,10 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./styles/tokens.css?v=20270101b" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=20270102d" />
   <link rel="stylesheet" href="./styles/hero.css?v=20270102e" />
-  <link rel="stylesheet" href="./styles/services.css?v=20270101b" />
-  <link rel="stylesheet" href="./styles/sections.css?v=20270102a" />
+  <link rel="stylesheet" href="./styles/services.css?v=20270102d" />
+  <link rel="stylesheet" href="./styles/sections.css?v=20270102e" />
 
   <script type="importmap">
     {
@@ -71,7 +71,7 @@
         class="brand-logo"
         width="126"
         height="36"
-      />
+       decoding="async" />
     </a>
 
     <div class="header-right">
@@ -132,7 +132,7 @@
                   src="./assets/logo-bubble.webp"
                   alt=""
                   class="orb-slot-fallback"
-                />
+                 decoding="async" />
               </span>
               <span class="glyph-ur" id="glyphUR">UR</span>
             </span>
@@ -154,20 +154,8 @@
           </h1>
         </div>
 
-        <!-- Quiet Footer Metadata & Scroll Prompt -->
+        <!-- Quiet Scroll Prompt (Bottom-Right Only) -->
         <div class="hero-footer-bar" id="heroFooterBar">
-          <div class="hero-markets">
-            <span>Chennai</span>
-            <span class="dot-sep" aria-hidden="true"></span>
-            <span>US</span>
-            <span class="dot-sep" aria-hidden="true"></span>
-            <span>Europe</span>
-            <span class="dot-sep" aria-hidden="true"></span>
-            <span>Gulf</span>
-            <span class="dot-sep" aria-hidden="true"></span>
-            <span>India</span>
-          </div>
-
           <div class="scroll-cue">
             <span class="scroll-cue-circle" aria-hidden="true">&darr;</span>
             <span>Scroll to explore</span>
@@ -384,7 +372,8 @@
     <!-- Section 2.5: Editorial Gallery Marquee (Continuous Section 2 Atmospheric BG) -->
     <section class="marquee-section" id="gallery" aria-label="Work gallery">
       <div class="marquee-header">
-        <h2 class="marquee-kicker">Boardroom To Launch</h2>
+        <span class="marquee-eyebrow">Selected Work</span>
+        <h2 class="marquee-kicker">Boardroom to launch.</h2>
       </div>
 
       <div class="marquee-stage">
@@ -397,15 +386,15 @@
             <!-- Group A -->
             <div class="marquee-group">
               <figure class="m-card m-card--hero-16x9 m-offset-mid" role="button" tabindex="0" data-lb-idx="0" data-category-label="Presentation" data-title="VeloGrid — Corporate Pitch Deck" data-caption="4-slide corporate pitch showcase built for executive alignment and investor clarity.">
-                <img src="./assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt="VeloGrid corporate pitch presentation" loading="lazy" />
+                <img src="./assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt="VeloGrid corporate pitch presentation" loading="lazy"  decoding="async" />
               </figure>
 
               <figure class="m-card m-card--hero-16x9 m-offset-low" role="button" tabindex="0" data-lb-idx="1" data-category-label="Documentation" data-title="AegisCore — Technical Documentation" data-caption="Structured 4-slide technical documentation system designed for clear engineering and board review.">
-                <img src="./assets/presentation_portfolio_samples_16x9/02_AegisCore_Technical_Documentation_4_Slide_Showcase.webp" alt="AegisCore technical documentation" loading="lazy" />
+                <img src="./assets/presentation_portfolio_samples_16x9/02_AegisCore_Technical_Documentation_4_Slide_Showcase.webp" alt="AegisCore technical documentation" loading="lazy"  decoding="async" />
               </figure>
 
               <figure class="m-card m-card--tall m-offset-high" role="button" tabindex="0" data-lb-idx="2" data-category-label="Marketing &amp; Growth" data-title="Study UK — Campaign Creative" data-caption="Social and digital outreach creative for international education.">
-                <img src="./assets/Study_UK1_1.webp" alt="Study UK campaign visual" loading="lazy" />
+                <img src="./assets/Study_UK1_1.webp" alt="Study UK campaign visual" loading="lazy"  decoding="async" />
               </figure>
 
               <div class="m-stack-col m-offset-mid-low">
@@ -416,16 +405,16 @@
                   <span>Campaigns</span>
                 </div>
                 <figure class="m-card m-card--med-16x9" role="button" tabindex="0" data-lb-idx="3" data-category-label="Presentation" data-title="Aera — Product Launch Deck" data-caption="Bento-style 4-slide launch presentation crafted for high-impact executive reveals.">
-                  <img src="./assets/presentation_portfolio_samples_16x9/03_Aera_Product_Launch_Bento_4_Slide_Showcase.webp" alt="Aera product launch deck" loading="lazy" />
+                  <img src="./assets/presentation_portfolio_samples_16x9/03_Aera_Product_Launch_Bento_4_Slide_Showcase.webp" alt="Aera product launch deck" loading="lazy"  decoding="async" />
                 </figure>
               </div>
 
               <figure class="m-card m-card--hero-16x9 m-offset-high" role="button" tabindex="0" data-lb-idx="4" data-category-label="Presentation" data-title="Pulseform — Brand Strategy Deck" data-caption="4-slide brand strategy showcase uniting positioning, voice and visual direction.">
-                <img src="./assets/presentation_portfolio_samples_16x9/04_Pulseform_Brand_Strategy_4_Slide_Showcase.webp" alt="Pulseform brand strategy deck" loading="lazy" />
+                <img src="./assets/presentation_portfolio_samples_16x9/04_Pulseform_Brand_Strategy_4_Slide_Showcase.webp" alt="Pulseform brand strategy deck" loading="lazy"  decoding="async" />
               </figure>
 
               <figure class="m-card m-card--sm-16x9 m-offset-low" role="button" tabindex="0" data-lb-idx="5" data-category-label="Documentation" data-title="Novafin — Key Metrics Slide" data-caption="Single-slide executive KPI synthesis engineered for instant boardroom legibility.">
-                <img src="./assets/presentation_portfolio_samples_16x9/05_Novafin_Key_Metrics_Single_Slide.webp" alt="Novafin key metrics slide" loading="lazy" />
+                <img src="./assets/presentation_portfolio_samples_16x9/05_Novafin_Key_Metrics_Single_Slide.webp" alt="Novafin key metrics slide" loading="lazy"  decoding="async" />
               </figure>
 
               <div class="m-stack-col m-offset-mid">
@@ -436,27 +425,23 @@
                   <span>Experience</span>
                 </div>
                 <figure class="m-card m-card--med-16x9" role="button" tabindex="0" data-lb-idx="6" data-category-label="Marketing &amp; Growth" data-title="Kerala — Destination Visual" data-caption="Editorial travel and cultural campaign artwork.">
-                  <img src="./assets/Kerala%20copy.webp" alt="Kerala destination campaign" loading="lazy" />
+                  <img src="./assets/Kerala%20copy.webp" alt="Kerala destination campaign" loading="lazy"  decoding="async" />
                 </figure>
               </div>
-
-              <figure class="m-card m-card--tall m-offset-low" role="button" tabindex="0" data-lb-idx="7" data-category-label="Marketing &amp; Growth" data-title="Campaign Poster — Archive" data-caption="Vertical campaign poster and digital outreach visual.">
-                <img src="./assets/00dc84_72b892b331ee43928c8dff48bb804709~mv2.avif" alt="Campaign poster artwork" loading="lazy" />
-              </figure>
             </div>
 
             <!-- Group B (Exact Duplicate for Seamless Infinite Loop) -->
             <div class="marquee-group" aria-hidden="true">
               <figure class="m-card m-card--hero-16x9 m-offset-mid" data-lb-idx="0">
-                <img src="./assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt="" loading="lazy" />
+                <img src="./assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt="" loading="lazy"  decoding="async" />
               </figure>
 
               <figure class="m-card m-card--hero-16x9 m-offset-low" data-lb-idx="1">
-                <img src="./assets/presentation_portfolio_samples_16x9/02_AegisCore_Technical_Documentation_4_Slide_Showcase.webp" alt="" loading="lazy" />
+                <img src="./assets/presentation_portfolio_samples_16x9/02_AegisCore_Technical_Documentation_4_Slide_Showcase.webp" alt="" loading="lazy"  decoding="async" />
               </figure>
 
               <figure class="m-card m-card--tall m-offset-high" data-lb-idx="2">
-                <img src="./assets/Study_UK1_1.webp" alt="" loading="lazy" />
+                <img src="./assets/Study_UK1_1.webp" alt="" loading="lazy"  decoding="async" />
               </figure>
 
               <div class="m-stack-col m-offset-mid-low">
@@ -467,16 +452,16 @@
                   <span>Campaigns</span>
                 </div>
                 <figure class="m-card m-card--med-16x9" data-lb-idx="3">
-                  <img src="./assets/presentation_portfolio_samples_16x9/03_Aera_Product_Launch_Bento_4_Slide_Showcase.webp" alt="" loading="lazy" />
+                  <img src="./assets/presentation_portfolio_samples_16x9/03_Aera_Product_Launch_Bento_4_Slide_Showcase.webp" alt="" loading="lazy"  decoding="async" />
                 </figure>
               </div>
 
               <figure class="m-card m-card--hero-16x9 m-offset-high" data-lb-idx="4">
-                <img src="./assets/presentation_portfolio_samples_16x9/04_Pulseform_Brand_Strategy_4_Slide_Showcase.webp" alt="" loading="lazy" />
+                <img src="./assets/presentation_portfolio_samples_16x9/04_Pulseform_Brand_Strategy_4_Slide_Showcase.webp" alt="" loading="lazy"  decoding="async" />
               </figure>
 
               <figure class="m-card m-card--sm-16x9 m-offset-low" data-lb-idx="5">
-                <img src="./assets/presentation_portfolio_samples_16x9/05_Novafin_Key_Metrics_Single_Slide.webp" alt="" loading="lazy" />
+                <img src="./assets/presentation_portfolio_samples_16x9/05_Novafin_Key_Metrics_Single_Slide.webp" alt="" loading="lazy"  decoding="async" />
               </figure>
 
               <div class="m-stack-col m-offset-mid">
@@ -487,13 +472,9 @@
                   <span>Experience</span>
                 </div>
                 <figure class="m-card m-card--med-16x9" data-lb-idx="6">
-                  <img src="./assets/Kerala%20copy.webp" alt="" loading="lazy" />
+                  <img src="./assets/Kerala%20copy.webp" alt="" loading="lazy"  decoding="async" />
                 </figure>
               </div>
-
-              <figure class="m-card m-card--tall m-offset-low" data-lb-idx="7">
-                <img src="./assets/00dc84_72b892b331ee43928c8dff48bb804709~mv2.avif" alt="" loading="lazy" />
-              </figure>
             </div>
           </div>
         </div>
@@ -538,7 +519,7 @@
                 width="960"
                 height="540"
                 loading="lazy"
-              />
+               decoding="async" />
             </figure>
             <p class="pres-source-cap">
               Raw bullets and flat hierarchy before our senior presentation team steps in.
@@ -567,7 +548,7 @@
                   width="960"
                   height="540"
                   loading="lazy"
-                />
+                 decoding="async" />
               </figure>
               <figure class="pres-media" data-pres-media="1">
                 <img
@@ -576,7 +557,7 @@
                   width="960"
                   height="540"
                   loading="lazy"
-                />
+                 decoding="async" />
               </figure>
               <figure class="pres-media" data-pres-media="2">
                 <video
@@ -673,7 +654,7 @@
                   </a>
                 </div>
                 <a href="./portfolio/the-grid/" class="gallery-shot" aria-label="View The Grid case study">
-                  <img src="./work/the-grid/cover.webp" alt="The Grid brand identity case study" loading="lazy" />
+                  <img src="./work/the-grid/cover.webp" alt="The Grid brand identity case study" loading="lazy"  decoding="async" />
                 </a>
               </div>
             </li>
@@ -700,7 +681,7 @@
                   </a>
                 </div>
                 <a href="./portfolio/pivo/" class="gallery-shot" aria-label="View Pivo case study">
-                  <img src="./work/pivo/cover.webp" alt="Pivo concept brand pitch case study" loading="lazy" />
+                  <img src="./work/pivo/cover.webp" alt="Pivo concept brand pitch case study" loading="lazy"  decoding="async" />
                 </a>
               </div>
             </li>
@@ -727,7 +708,7 @@
                   </a>
                 </div>
                 <a href="./portfolio/zylo/" class="gallery-shot" aria-label="View Zylo case study">
-                  <img src="./work/zylo/cover.webp" alt="Zylo concept brand pitch case study" loading="lazy" />
+                  <img src="./work/zylo/cover.webp" alt="Zylo concept brand pitch case study" loading="lazy"  decoding="async" />
                 </a>
               </div>
             </li>
@@ -754,7 +735,7 @@
                   </a>
                 </div>
                 <a href="./contact/" class="gallery-shot" aria-label="Request Executive Decks showcase">
-                  <img src="./assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt="Executive Decks showcase preview" loading="lazy" />
+                  <img src="./assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt="Executive Decks showcase preview" loading="lazy"  decoding="async" />
                 </a>
               </div>
             </li>
@@ -801,19 +782,10 @@
     </section>
   </main>
 
-  <!-- Section 5: Executive Footer (White & Light Gradient) -->
+  <!-- Section 5: Executive Footer (Full Black + Live 3D Planet/Moon Brand Mark) -->
   <footer class="site-footer" aria-label="Footer">
     <div class="footer-inner">
       <div class="footer-grid">
-        <div>
-          <img src="./assets/logo.png" alt="Gravino" class="footer-brand-logo" width="108" height="30" />
-          <p class="footer-tagline">Where Balance Meets Value</p>
-          <p class="footer-desc">
-            Your embedded partner for business communication, brand identity,
-            marketing and experience.
-          </p>
-        </div>
-
         <div>
           <h3 class="footer-col-title">Pages</h3>
           <ul class="footer-links">
@@ -840,6 +812,21 @@
             <li><a href="./terms/">Terms &amp; Disclaimer</a></li>
             <li><a href="mailto:create@gravino.in?subject=Website%20Issue">Report an issue</a></li>
           </ul>
+        </div>
+
+        <div class="footer-brand-col">
+          <a href="./" class="footer-brand-mark" aria-label="Gravino — Home">
+            <img src="./assets/logo-grav.png" alt="Grav" class="footer-logo-grav" width="138" height="96"  decoding="async" />
+            <span class="footer-planet-slot">
+              <canvas class="footer-planet-canvas" width="240" height="240" aria-hidden="true"></canvas>
+              <img src="./assets/logo-ino-dark.png" alt="ino" class="footer-logo-ino" width="96" height="96"  decoding="async" />
+            </span>
+          </a>
+          <p class="footer-tagline">Where Balance Meets Value</p>
+          <p class="footer-desc">
+            Your embedded partner for business communication, brand identity,
+            marketing and experience.
+          </p>
         </div>
       </div>
 
@@ -872,7 +859,7 @@
         &larr;
       </button>
       <figure class="lightbox-figure">
-        <img src="" alt="" class="lightbox-img" id="homeLbImg" />
+        <img src="" alt="" class="lightbox-img" id="homeLbImg"  decoding="async" />
       </figure>
       <button type="button" class="lightbox-nav lightbox-next" id="homeLbNext" aria-label="Next image">
         &rarr;
@@ -888,6 +875,7 @@
     </div>
   </div>
 
-  <script type="module" src="./scripts/main.js?v=20270102c"></script>
+  <script type="module" src="./scripts/main.js?v=20270102f"></script>
+  <script type="module" src="./scripts/footer-planet.js?v=20270102b"></script>
 </body>
 </html>

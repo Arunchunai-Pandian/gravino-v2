@@ -31,15 +31,30 @@ body.services-page.is-scrolled .site-header {
 }
 
 /* ==========================================================================
-   SECTION 1: FULL-SCREEN LOUVERED GLASS HERO + STATIC THICK GLASS TUBE
+   SECTION 1: MINIMALIST STUDIO HERO — STATIC 3D GLASS SCREEN + SEATED WOMAN
+   Exact recreation of spatial studio reference: serene cool-grey room,
+   static 3D-tilted translucent frosted-glass screen with smoothly moving
+   2-row portfolio gallery, and woman seated in white tubular chair watching.
    ========================================================================== */
 
 .srv-hero {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(118px, 13vh, 146px) var(--gutter) clamp(24px, 3.2vh, 36px);
-  background: #f5f7fd;
+  position: relative;
+  display: block;
+  padding: 0;
+  /* Crisp horizontal louvered glass pattern over exact Home Hero atmospheric gradient fallback */
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(56, 68, 108, 0.09) 0px,
+      rgba(255, 255, 255, 0.04) 5px,
+      rgba(255, 255, 255, 0.24) 19px,
+      rgba(56, 68, 108, 0.10) 24px
+    ),
+    radial-gradient(62% 62% at 10% 8%, rgba(190, 174, 235, 0.85) 0%, transparent 65%),
+    radial-gradient(68% 68% at 10% 76%, rgba(118, 178, 228, 0.82) 0%, transparent 68%),
+    radial-gradient(58% 58% at 92% 86%, rgba(186, 168, 235, 0.82) 0%, transparent 65%),
+    radial-gradient(58% 58% at 88% 18%, rgba(145, 212, 204, 0.75) 0%, transparent 64%),
+    #e4ecf5;
 }
 
 .srv-hero-bg-canvas {
@@ -52,67 +67,46 @@ body.services-page.is-scrolled .site-header {
   pointer-events: none;
 }
 
-.srv-blur-mask-svg {
+/* Left Editorial Column — Expanded Cleanly Beside the Right-Shifted Floating Screen */
+.srv-hero-header {
   position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Real Frosted Glass Blur Directly Over Hero Text Where Static Thick Tube Overlaps */
-.srv-tube-blur {
-  position: absolute;
-  inset: 0;
-  z-index: 11;
-  pointer-events: none;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(7px) saturate(1.18);
-  -webkit-backdrop-filter: blur(7px) saturate(1.18);
-  mask: url(#tubeBlurMask);
-  -webkit-mask: url(#tubeBlurMask);
-}
-
-/* Static Multi-Walled 3D Thick Glass Tube Overlay (z-index: 14) */
-.srv-planet-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  left: var(--gutter);
+  top: clamp(188px, 23.5vh, 238px);
   z-index: 14;
-  display: block;
-  pointer-events: none;
-}
-
-.srv-hero-inner {
-  position: relative;
-  z-index: 8;
-  width: 100%;
-  max-width: 1460px;
-  margin: auto;
+  width: clamp(360px, 34.5vw, 500px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
+  gap: 14px;
 }
 
 .srv-hero-eyebrow {
   font-family: var(--font-body);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-size: var(--eyebrow-size);
+  font-weight: var(--eyebrow-weight);
+  letter-spacing: var(--eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--brand-blue);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--eyebrow-gap);
+}
+
+.srv-hero-eyebrow::before {
+  content: '';
+  width: var(--eyebrow-line-w);
+  height: var(--eyebrow-line-h);
+  background: var(--brand-green);
+  flex-shrink: 0;
 }
 
 .srv-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(44px, 6.4vw, 96px);
+  font-size: clamp(40px, 3.95vw, 58px);
   font-weight: 300;
-  line-height: 0.98;
-  letter-spacing: -0.036em;
+  line-height: 1.05;
+  letter-spacing: -0.034em;
   color: var(--ink-primary);
-  max-width: 14ch;
 }
 
 .srv-hero-title strong {
@@ -120,20 +114,196 @@ body.services-page.is-scrolled .site-header {
 }
 
 .srv-hero-lead {
+  margin-top: 4px;
   font-family: var(--font-body);
-  font-size: clamp(15px, 1.15vw, 18px);
+  font-size: clamp(14.5px, 1.08vw, 16.5px);
   font-weight: 400;
-  line-height: 1.56;
+  line-height: 1.58;
   color: var(--ink-secondary);
-  max-width: 48ch;
+  max-width: 34ch;
+}
+
+/* Full-Viewport Spatial Scene Container: Screen Shifted +200px Right + Woman Close at Bottom-Right Foreground */
+.srv-studio-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Woman in Minimalist White Wireframe Chair (Bottom-Right Foreground Viewing Center of Screen) */
+.srv-studio-woman {
+  position: absolute;
+  right: clamp(16px, 2.2vw, 34px);
+  bottom: clamp(44px, 5.8vh, 62px);
+  width: clamp(295px, 25.5vw, 372px);
+  z-index: 12;
+  pointer-events: none;
+}
+
+.srv-woman-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+/* Large Static 3D-Tilted Translucent Frosted-Glass Screen (Slightly Wider, Generous Inner Frame) */
+.srv-spatial-viewport {
+  position: absolute;
+  left: clamp(505px, 39vw, 575px);
+  top: clamp(148px, 18.5vh, 182px);
+  z-index: 10;
+  width: clamp(560px, 53vw, 775px);
+  height: clamp(365px, 52vh, 480px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  pointer-events: auto;
+}
+
+/* Static 3D Perspective Frame — Angled Naturally Toward the Seated Woman Viewing It */
+.srv-spatial-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(19deg) rotateX(1.2deg);
+}
+
+/* Soft Elliptical Shadow Floating Beneath the Glass Screen */
+.srv-spatial-shadow {
+  position: absolute;
+  left: 10%;
+  right: 12%;
+  bottom: -54px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(36, 46, 86, 0.22) 0%,
+    rgba(72, 76, 130, 0.10) 52%,
+    transparent 78%
+  );
+  filter: blur(20px);
+  transform: translateZ(-48px);
+  pointer-events: none;
+}
+
+/* Pure Translucent Frosted Glass Plane Over Louvered Patterned Background (Generous Breathing Space Around Gallery) */
+.srv-spatial-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: clamp(34px, 4.4vh, 48px) clamp(32px, 3vw, 44px);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Luminous pastel periwinkle-lavender frosted glass contrasting crisply over the bright louvered stripes */
+  background:
+    radial-gradient(62% 58% at 50% 52%, rgba(255, 255, 255, 0.68) 0%, transparent 74%),
+    linear-gradient(
+      130deg,
+      rgba(208, 220, 255, 0.62) 0%,
+      rgba(238, 230, 255, 0.56) 48%,
+      rgba(198, 206, 255, 0.60) 100%
+    );
+  backdrop-filter: blur(18px) saturate(1.24);
+  -webkit-backdrop-filter: blur(18px) saturate(1.24);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -16px 36px rgba(139, 82, 255, 0.09),
+    0 28px 64px rgba(32, 42, 86, 0.16);
+  overflow: hidden;
+}
+
+/* 2-Row Horizontally Gliding Pure 16:9 Portfolio Designs — Sharp Clean Clip (No Faded Edge Mask) */
+.srv-gallery-stream {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(18px, 2.3vh, 26px);
+  overflow: hidden;
+}
+
+.srv-stream-row {
+  flex: 0 0 auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.srv-stream-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.srv-stream-row--1 .srv-stream-track {
+  animation: srvGalleryScroll 34s linear infinite;
+}
+
+.srv-stream-row--2 .srv-stream-track {
+  animation: srvGalleryScroll 44s linear infinite;
+  animation-delay: -13s;
+}
+
+.srv-stream-row:hover .srv-stream-track {
+  animation-play-state: paused;
+}
+
+@keyframes srvGalleryScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.srv-stream-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.5vw, 22px);
+  padding-right: clamp(16px, 1.5vw, 22px);
+  flex-shrink: 0;
+}
+
+/* Pure Uncropped 16:9 Design-Only Portfolio Tile (Slightly Smaller, Sharp Clip, Zero Outer Frame) */
+.srv-g-tile {
+  margin: 0;
+  padding: 0;
+  width: clamp(190px, 16vw, 234px);
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: transparent;
+  box-shadow:
+    0 10px 22px rgba(32, 42, 86, 0.15),
+    0 2px 5px rgba(32, 42, 86, 0.08);
+}
+
+.srv-g-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .srv-hero-bottom {
-  position: relative;
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(18px, 2.4vh, 28px);
   z-index: 16;
-  width: 100%;
-  max-width: 1460px;
-  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: flex-end;

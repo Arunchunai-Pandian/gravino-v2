@@ -35,11 +35,11 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="../styles/tokens.css" />
-  <link rel="stylesheet" href="../styles/hero.css" />
-  <link rel="stylesheet" href="../styles/sections.css" />
-  <link rel="stylesheet" href="../styles/inner.css" />
-  <link rel="stylesheet" href="../styles/why.css?v=20270101k" />
+  <link rel="stylesheet" href="../styles/tokens.css?v=20270102d" />
+  <link rel="stylesheet" href="../styles/hero.css?v=20270102e" />
+  <link rel="stylesheet" href="../styles/sections.css?v=20270102e" />
+  <link rel="stylesheet" href="../styles/inner.css?v=20270102d" />
+  <link rel="stylesheet" href="../styles/why.css?v=20270102e" />
 
   <script type="importmap">
     {
@@ -53,7 +53,7 @@
   <!-- Minimal Executive Header -->
   <header class="site-header" id="siteHeader">
     <a href="../" class="brand-lockup" aria-label="Gravino — Home">
-      <img src="../assets/logo.png" alt="Gravino" class="brand-logo" width="126" height="36" />
+      <img src="../assets/logo.png" alt="Gravino" class="brand-logo" width="126" height="36"  decoding="async" />
     </a>
 
     <div class="header-right">
@@ -109,16 +109,114 @@
         <div class="why-tile-grid" id="whyTileGrid"></div>
       </div>
 
-      <!-- Right-Center Bold Editorial Hero Typography -->
+      <!-- Upper Centered Editorial Hero Typography -->
       <div class="why-hero-inner">
         <div class="why-hero-content">
+          <span class="why-eyebrow">Why Gravino</span>
           <h1 class="why-hero-title">
             <span class="line-light">We work as</span>
             <span class="line-bold">part of your team.</span>
           </h1>
-          <p class="why-hero-sub">
-            Embedded Business<br />Communications Partner
-          </p>
+          <p class="why-hero-sub">Embedded Business Communications Partner</p>
+        </div>
+      </div>
+
+      <!-- Studio Showcase: Floating MacBook (Single-Slide Deck) + 3D Sandwiched Left & Right Hands -->
+      <div class="why-hero-stage" id="whyHeroStage">
+        <!-- Back Layers (z-index: 5 — behind laptop): Full Left Hand (4 fingers underneath) + Full Right Hand (right thumb behind) -->
+        <div class="why-hand-wrap why-hand-wrap--left why-hand-layer--back" id="whyHandLeftBack" aria-hidden="true">
+          <img
+            src="../assets/why-hand-left.webp"
+            alt=""
+            class="why-hand-img why-hand-img--left"
+            width="1059"
+            height="323"
+           decoding="async" />
+        </div>
+        <div class="why-hand-wrap why-hand-wrap--right why-hand-layer--back" id="whyHandRightBack" aria-hidden="true">
+          <img
+            src="../assets/why-hand-right.webp"
+            alt=""
+            class="why-hand-img why-hand-img--right"
+            width="1086"
+            height="332"
+           decoding="async" />
+        </div>
+
+        <div class="why-laptop-wrap" id="whyLaptop">
+          <figure class="why-laptop" aria-label="Gravino executive presentation slide showcase">
+            <div class="why-laptop-lid">
+              <span class="why-laptop-cam" aria-hidden="true"></span>
+              <div class="why-laptop-screen" id="whyLaptopScreen">
+                <img
+                  src="../assets/presentation_portfolio_samples_16x9/05_Novafin_Key_Metrics_Single_Slide.webp"
+                  alt="Novafin executive key metrics slide"
+                  class="why-laptop-slide is-active"
+                  width="1600"
+                  height="900"
+                 decoding="async" />
+                <img
+                  src="../assets/gallery/01-deck.webp"
+                  alt="Zylo executive keynote cover slide"
+                  class="why-laptop-slide"
+                  width="1600"
+                  height="900"
+                 decoding="async" />
+                <img
+                  src="../assets/presentation/goro-level2.webp"
+                  alt="Goro corporate overview presentation slide"
+                  class="why-laptop-slide"
+                  width="960"
+                  height="540"
+                 decoding="async" />
+                <img
+                  src="../assets/gallery/09-slide2.webp"
+                  alt="Zylo strategic capabilities slide"
+                  class="why-laptop-slide"
+                  width="1600"
+                  height="900"
+                 decoding="async" />
+                <img
+                  src="../assets/gallery/10-slide3.webp"
+                  alt="Zylo industry intelligence editorial slide"
+                  class="why-laptop-slide"
+                  width="1600"
+                  height="900"
+                 decoding="async" />
+                <span class="why-laptop-glare" aria-hidden="true"></span>
+                <div class="why-slide-dots" id="whySlideDots" aria-label="Slide controls">
+                  <button type="button" class="why-slide-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+                  <button type="button" class="why-slide-dot" data-slide="1" aria-label="Slide 2"></button>
+                  <button type="button" class="why-slide-dot" data-slide="2" aria-label="Slide 3"></button>
+                  <button type="button" class="why-slide-dot" data-slide="3" aria-label="Slide 4"></button>
+                  <button type="button" class="why-slide-dot" data-slide="4" aria-label="Slide 5"></button>
+                </div>
+              </div>
+            </div>
+            <div class="why-laptop-base" aria-hidden="true">
+              <span class="why-laptop-notch"></span>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Front Layers (z-index: 10 — in front of laptop): Left Thumb ONLY + Right Palm & 4 Fingers (thumb excluded) -->
+        <div class="why-hand-wrap why-hand-wrap--left why-hand-layer--front" id="whyHandLeftFront" aria-hidden="true">
+          <img
+            src="../assets/why-hand-left-thumb.webp"
+            alt=""
+            class="why-hand-img why-hand-img--front why-hand-img--left"
+            width="1059"
+            height="323"
+           decoding="async" />
+        </div>
+        <div class="why-hand-wrap why-hand-wrap--right why-hand-layer--front" id="whyHandRightFront" aria-hidden="true">
+          <img
+            src="../assets/why-hand-right-front.webp"
+            alt=""
+            class="why-hand-img why-hand-img--front why-hand-img--right"
+            width="1086"
+            height="332"
+           decoding="async" />
         </div>
       </div>
 
@@ -132,133 +230,69 @@
     </section>
 
     <!-- ====================================================================
-         FULL-PAGE SECTION 2: 01 WHAT EMBEDDED MEANS (4 ROUNDED FLUTED-GLASS CARDS)
+         FULL-PAGE SECTION 2: 01 WHAT EMBEDDED MEANS (TYPOGRAPHY + 4 FLOATING 3D GLASS LAYERS)
          ==================================================================== -->
     <section class="why-embedded-track" id="embedded" aria-label="What embedded means">
       <div class="why-embedded-sticky">
         <div class="why-embedded-inner">
-          <!-- Editorial Header (Architectural Top-Left Rhythm) -->
-          <div class="why-embedded-head">
-            <div class="embedded-rule-bar">
-              <span class="embedded-rule-num">01</span>
-              <span class="embedded-rule-line" aria-hidden="true"></span>
-              <span class="embedded-rule-tag">What Embedded Means</span>
+          <!-- Upper-Left Monumental Editorial Stack (Matches Reference Layout + Numbered Circles) -->
+          <div class="embedded-upper">
+            <span class="why-eyebrow">01 &middot; What Embedded Means</span>
+            <h2 class="embedded-lead-line">What that means in practice.</h2>
+
+            <ol class="embedded-topic-list" id="embeddedTopicList">
+              <li class="embedded-topic is-active" data-embedded-index="0">
+                <button type="button" class="embedded-topic-btn" aria-pressed="true">
+                  <span class="embedded-num-circle" aria-hidden="true">1</span>
+                  <span class="embedded-topic-label">We learn your business once</span>
+                </button>
+              </li>
+              <li class="embedded-topic" data-embedded-index="1">
+                <button type="button" class="embedded-topic-btn" aria-pressed="false">
+                  <span class="embedded-num-circle" aria-hidden="true">2</span>
+                  <span class="embedded-topic-label">We work to your calendar</span>
+                </button>
+              </li>
+              <li class="embedded-topic" data-embedded-index="2">
+                <button type="button" class="embedded-topic-btn" aria-pressed="false">
+                  <span class="embedded-num-circle" aria-hidden="true">3</span>
+                  <span class="embedded-topic-label">One contact for every format</span>
+                </button>
+              </li>
+              <li class="embedded-topic" data-embedded-index="3">
+                <button type="button" class="embedded-topic-btn" aria-pressed="false">
+                  <span class="embedded-num-circle" aria-hidden="true">4</span>
+                  <span class="embedded-topic-label">Sized to the work</span>
+                </button>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Lower-Center Dynamic Body Copy Panel (Paired Cleanly Beside the 4 Floating Glass Plates) -->
+          <div class="embedded-lower-row">
+            <div class="embedded-body-stage" aria-live="polite">
+              <p class="embedded-body-copy is-active" data-embedded-body="0">
+                Your numbers, your market, the way you talk about both. Every piece of work
+                after the first starts from what we already know, so the first draft is already close.
+              </p>
+              <p class="embedded-body-copy" data-embedded-body="1">
+                Board cycles, funding rounds, reporting season, launches. We plan around the
+                dates that matter to you, so the work is ready before it is needed.
+              </p>
+              <p class="embedded-body-copy" data-embedded-body="2">
+                Deck, report, film or brand system: one person is accountable for it, and one
+                standard runs across all of it.
+              </p>
+              <p class="embedded-body-copy" data-embedded-body="3">
+                A defined project when the scope is clear, a retainer when the work is continuous.
+                You pay for the capacity you use.
+              </p>
             </div>
-            <h2 class="embedded-h2">
-              What that means in <span class="page-title-accent">practice.</span>
-            </h2>
           </div>
 
-          <!-- 4 Rounded-Corner Cards: Hover or Scroll to Highlight & Reveal Fluted-Glass Art + Copy -->
-          <div class="embedded-cards-grid" id="embeddedCardsGrid">
-            <article
-              class="embedded-card is-active"
-              data-embedded-index="0"
-              role="button"
-              tabindex="0"
-              aria-pressed="true"
-            >
-              <div class="embedded-card-curtain" aria-hidden="true">
-                <canvas class="embedded-flute-canvas"></canvas>
-                <div class="embedded-curtain-scrim"></div>
-              </div>
-              <div class="embedded-card-content">
-                <div class="embedded-card-top">
-                  <span class="embedded-card-num">01</span>
-                  <h3 class="embedded-card-title">We learn your business once</h3>
-                  <p class="embedded-card-body">
-                    Your numbers, your market, the way you talk about both. Every piece of work
-                    after the first starts from what we already know, so the first draft is already close.
-                  </p>
-                </div>
-                <div class="embedded-card-foot" aria-hidden="true">
-                  <span class="embedded-card-bar"></span>
-                </div>
-              </div>
-            </article>
-
-            <article
-              class="embedded-card"
-              data-embedded-index="1"
-              role="button"
-              tabindex="0"
-              aria-pressed="false"
-            >
-              <div class="embedded-card-curtain" aria-hidden="true">
-                <canvas class="embedded-flute-canvas"></canvas>
-                <div class="embedded-curtain-scrim"></div>
-              </div>
-              <div class="embedded-card-content">
-                <div class="embedded-card-top">
-                  <span class="embedded-card-num">02</span>
-                  <h3 class="embedded-card-title">We work to your calendar</h3>
-                  <p class="embedded-card-body">
-                    Board cycles, funding rounds, reporting season, launches. We plan around the
-                    dates that matter to you, so the work is ready before it is needed.
-                  </p>
-                </div>
-                <div class="embedded-card-foot" aria-hidden="true">
-                  <span class="embedded-card-bar"></span>
-                </div>
-              </div>
-            </article>
-
-            <article
-              class="embedded-card"
-              data-embedded-index="2"
-              role="button"
-              tabindex="0"
-              aria-pressed="false"
-            >
-              <div class="embedded-card-curtain" aria-hidden="true">
-                <canvas class="embedded-flute-canvas"></canvas>
-                <div class="embedded-curtain-scrim"></div>
-              </div>
-              <div class="embedded-card-content">
-                <div class="embedded-card-top">
-                  <span class="embedded-card-num">03</span>
-                  <h3 class="embedded-card-title">One contact for every format</h3>
-                  <p class="embedded-card-body">
-                    Deck, report, film or brand system: one person is accountable for it, and one
-                    standard runs across all of it.
-                  </p>
-                </div>
-                <div class="embedded-card-foot" aria-hidden="true">
-                  <span class="embedded-card-bar"></span>
-                </div>
-              </div>
-            </article>
-
-            <article
-              class="embedded-card"
-              data-embedded-index="3"
-              role="button"
-              tabindex="0"
-              aria-pressed="false"
-            >
-              <div class="embedded-card-curtain" aria-hidden="true">
-                <canvas class="embedded-flute-canvas"></canvas>
-                <div class="embedded-curtain-scrim"></div>
-              </div>
-              <div class="embedded-card-content">
-                <div class="embedded-card-top">
-                  <span class="embedded-card-num">04</span>
-                  <h3 class="embedded-card-title">Sized to the work</h3>
-                  <p class="embedded-card-body">
-                    A defined project when the scope is clear, a retainer when the work is continuous.
-                    You pay for the capacity you use.
-                  </p>
-                </div>
-                <div class="embedded-card-foot" aria-hidden="true">
-                  <span class="embedded-card-bar"></span>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="embedded-step-meta">
-            <span class="embedded-step-counter" id="embeddedCounter">01 / 04</span>
-            <span class="embedded-step-hint">Scroll or hover a card to explore</span>
+          <!-- Right-Side 4 Floating Three.js Beveled Glass Plates -->
+          <div class="embedded-glasses-stage" id="embeddedGlassesStage">
+            <canvas class="embedded-glasses-canvas" id="embeddedGlassesCanvas" aria-label="Four layered glass plates representing embedded partnership pillars"></canvas>
           </div>
         </div>
       </div>
@@ -274,11 +308,7 @@
       <div class="why-fit-inner">
         <!-- Upper Architectural Editorial Header (Matches AIPatrn Reference Rhythm) -->
         <div class="why-fit-head">
-          <div class="fit-rule-bar">
-            <span class="fit-rule-num">02</span>
-            <span class="fit-rule-line" aria-hidden="true"></span>
-            <span class="fit-rule-tag">Where We Fit</span>
-          </div>
+          <span class="why-eyebrow why-eyebrow--dark">02 &middot; Where We Fit</span>
 
           <h2 class="why-fit-title">
             We become part of how<br />
@@ -286,7 +316,6 @@
           </h2>
 
           <div class="why-fit-subrow">
-            <span class="why-fit-pill">Embedded Partner</span>
             <p class="why-fit-lead">
               Alongside the people you already have. Embedded means adding to your team, not replacing any part of it.
             </p>
@@ -355,11 +384,7 @@
     <section class="why-section why-how-light" id="how-we-work" aria-label="How we work">
       <div class="why-how-inner">
         <div class="why-how-head">
-          <div class="embedded-rule-bar">
-            <span class="embedded-rule-num">03</span>
-            <span class="embedded-rule-line" aria-hidden="true"></span>
-            <span class="embedded-rule-tag">How We Work</span>
-          </div>
+          <span class="why-eyebrow">03 &middot; How We Work</span>
           <h2 class="why-how-h2">
             How the work <span class="page-title-accent">works.</span>
           </h2>
@@ -449,14 +474,6 @@
         <div class="footer-inner">
           <div class="footer-grid">
             <div>
-              <img src="../assets/logo.png" alt="Gravino" class="footer-brand-logo" width="108" height="30" />
-              <p class="footer-tagline">Where Balance Meets Value</p>
-              <p class="footer-desc">
-                Your embedded partner for business communication, brand identity,
-                marketing and experience.
-              </p>
-            </div>
-            <div>
               <h3 class="footer-col-title">Pages</h3>
               <ul class="footer-links">
                 <li><a href="../services/">What we cover</a></li>
@@ -481,6 +498,20 @@
                 <li><a href="mailto:create@gravino.in?subject=Website%20Issue">Report an issue</a></li>
               </ul>
             </div>
+            <div class="footer-brand-col">
+              <a href="../" class="footer-brand-mark" aria-label="Gravino — Home">
+                <img src="../assets/logo-grav.png" alt="Grav" class="footer-logo-grav" width="138" height="96"  decoding="async" />
+                <span class="footer-planet-slot">
+                  <canvas class="footer-planet-canvas" width="240" height="240" aria-hidden="true"></canvas>
+                  <img src="../assets/logo-ino-dark.png" alt="ino" class="footer-logo-ino" width="96" height="96"  decoding="async" />
+                </span>
+              </a>
+              <p class="footer-tagline">Where Balance Meets Value</p>
+              <p class="footer-desc">
+                Your embedded partner for business communication, brand identity,
+                marketing and experience.
+              </p>
+            </div>
           </div>
           <div class="footer-bottom">
             <span>&copy; 2027 Gravino. All rights reserved.</span>
@@ -491,6 +522,7 @@
     </div>
   </main>
 
-  <script type="module" src="../scripts/why.js?v=20270101l"></script>
+  <script type="module" src="../scripts/why.js?v=20270102h"></script>
+  <script type="module" src="../scripts/footer-planet.js?v=20270102b"></script>
 </body>
 </html>
