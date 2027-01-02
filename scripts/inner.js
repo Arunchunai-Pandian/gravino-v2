@@ -57,6 +57,41 @@ document.addEventListener('DOMContentLoaded', () => {
     let visibleCards = [...allCards];
     let activeIdx = 0;
 
+    // Exact CSS-Grid Masonry row-span layout (allows 2-column featured cards + tight zero-gap packing)
+    const layoutMasonry = () => {
+      if (window.innerWidth <= 640) {
+        allCards.forEach((card) => {
+          card.style.gridRowEnd = '';
+        });
+        return;
+      }
+      const rowHeight = 10;
+      const gap = window.innerWidth <= 960 ? 16 : 22;
+      allCards.forEach((card) => {
+        if (card.classList.contains('is-hidden')) {
+          card.style.gridRowEnd = '';
+          return;
+        }
+        const media = card.querySelector('.pin-media');
+        const meta = card.querySelector('.pin-meta');
+        const h = (media ? media.getBoundingClientRect().height : 0) + (meta ? meta.getBoundingClientRect().height : 0);
+        if (h > 0) {
+          const span = Math.ceil((h + gap) / rowHeight);
+          card.style.gridRowEnd = `span ${span}`;
+        }
+      });
+    };
+
+    allCards.forEach((card) => {
+      const img = card.querySelector('img');
+      if (img && !img.complete) {
+        img.addEventListener('load', layoutMasonry, { once: true });
+      }
+    });
+    window.addEventListener('resize', () => requestAnimationFrame(layoutMasonry), { passive: true });
+    window.addEventListener('load', layoutMasonry, { once: true });
+    requestAnimationFrame(layoutMasonry);
+
     const updateCount = () => {
       if (countEl) {
         const n = visibleCards.length;
@@ -82,6 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (match) visibleCards.push(card);
         });
         updateCount();
+        requestAnimationFrame(layoutMasonry);
       });
     });
 

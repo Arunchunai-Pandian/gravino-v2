@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="../styles/tokens.css?v=20270102d" />
   <link rel="stylesheet" href="../styles/hero.css?v=20270102d" />
   <link rel="stylesheet" href="../styles/sections.css?v=20270102e" />
-  <link rel="stylesheet" href="../styles/inner.css?v=20270102d" />
+  <link rel="stylesheet" href="../styles/inner.css?v=20270102f" />
 </head>
 <body class="inner-page">
   <!-- Minimal Executive Header -->
@@ -100,7 +100,7 @@
         </p>
       </header>
 
-      <!-- Category Filters + Live Piece Counter -->
+      <!-- Category Filters -->
       <div class="works-toolbar">
         <div class="filter-tabs" role="group" aria-label="Filter works by capability">
           <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
@@ -108,13 +108,12 @@
           <button type="button" class="filter-btn" data-filter="brand" aria-pressed="false">Brand Identity</button>
           <button type="button" class="filter-btn" data-filter="marketing" aria-pressed="false">Marketing &amp; Growth</button>
         </div>
-        <span class="works-count" id="worksCount">33 PIECES</span>
       </div>
 
       <!-- Pinterest-Style Multi-Column Masonry Grid (swap images in assets/gallery/ anytime) -->
       <section class="pinterest-masonry" id="pinterestMasonry" aria-label="Works gallery">
-        <!-- Featured Presentations & Documentation (Front & Prominent, Zero-Crop) -->
-        <button type="button" class="pin-card" data-category="communication" data-category-label="Business Communication" data-title="VeloGrid — Corporate Pitch Deck" data-caption="4-slide corporate pitch showcase built for executive alignment and investor clarity.">
+        <!-- Featured Presentations & Documentation (4 Wide 2-Column Showcases Mixed in Masonry, Zero-Crop) -->
+        <button type="button" class="pin-card pin-card--wide" data-category="communication" data-category-label="Business Communication" data-title="VeloGrid — Corporate Pitch Deck" data-caption="4-slide corporate pitch showcase built for executive alignment and investor clarity.">
           <div class="pin-media pin-media--natural">
             <img src="../assets/presentation_portfolio_samples_16x9/01_VeloGrid_Corporate_Pitch_4_Slide_Showcase.webp" alt="VeloGrid corporate pitch 4-slide showcase"  decoding="async" />
             <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
@@ -122,7 +121,7 @@
           <div class="pin-meta"><span class="pin-title">VeloGrid Pitch Deck</span><span class="pin-cat">Presentation</span></div>
         </button>
 
-        <button type="button" class="pin-card" data-category="communication" data-category-label="Business Communication" data-title="AegisCore — Technical Documentation" data-caption="Structured 4-slide technical documentation system designed for clear engineering and board review.">
+        <button type="button" class="pin-card pin-card--wide" data-category="communication" data-category-label="Business Communication" data-title="AegisCore — Technical Documentation" data-caption="Structured 4-slide technical documentation system designed for clear engineering and board review.">
           <div class="pin-media pin-media--natural">
             <img src="../assets/presentation_portfolio_samples_16x9/02_AegisCore_Technical_Documentation_4_Slide_Showcase.webp" alt="AegisCore technical documentation 4-slide showcase"  decoding="async" />
             <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
@@ -154,7 +153,7 @@
           <div class="pin-meta"><span class="pin-title">Novafin Metrics Slide</span><span class="pin-cat">Documentation</span></div>
         </button>
 
-        <button type="button" class="pin-card" data-category="communication" data-category-label="Business Communication" data-title="Executive Presentation — Study 01" data-caption="Bespoke presentation visual layout crafted for senior leadership narratives.">
+        <button type="button" class="pin-card pin-card--wide" data-category="communication" data-category-label="Business Communication" data-title="Executive Presentation — Study 01" data-caption="Bespoke presentation visual layout crafted for senior leadership narratives.">
           <div class="pin-media pin-media--natural">
             <img src="../assets/presentation_portfolio_samples_16x9/Gemini_Generated_Image_2e25d8c49e7ccc1b.webp" alt="Executive presentation showcase study 01"  decoding="async" />
             <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
@@ -162,7 +161,7 @@
           <div class="pin-meta"><span class="pin-title">Presentation Study 01</span><span class="pin-cat">Presentation</span></div>
         </button>
 
-        <button type="button" class="pin-card" data-category="communication" data-category-label="Business Communication" data-title="Executive Presentation — Study 02" data-caption="Editorial slide architecture combining typography, hierarchy and data clarity.">
+        <button type="button" class="pin-card pin-card--wide" data-category="communication" data-category-label="Business Communication" data-title="Executive Presentation — Study 02" data-caption="Editorial slide architecture combining typography, hierarchy and data clarity.">
           <div class="pin-media pin-media--natural">
             <img src="../assets/presentation_portfolio_samples_16x9/Gemini_Generated_Image_cc95bbcc9e26c8c2.webp" alt="Executive presentation showcase study 02"  decoding="async" />
             <span class="pin-zoom-badge" aria-hidden="true">&#8599;</span>
@@ -596,7 +595,7 @@
     </div>
   </footer>
 
-  <script src="../scripts/inner.js"></script>
+  <script src="../scripts/inner.js?v=20270102f"></script>
   <script type="module" src="../scripts/footer-planet.js?v=20270102b"></script>
 </body>
 </html>

@@ -187,15 +187,19 @@ body.inner-page.is-scrolled .site-header {
   font-variant-numeric: tabular-nums;
 }
 
-/* True Pinterest Multi-Column Masonry Grid */
+/* True Pinterest Multi-Column Masonry Grid (CSS Grid + Auto Row-Span so Featured Cards Span 2 Columns!) */
 .pinterest-masonry {
-  column-count: 4;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 10px;
+  grid-auto-flow: dense;
   column-gap: 22px;
+  row-gap: 0;
+  align-items: start;
   padding-bottom: clamp(64px, 9vh, 110px);
 }
 
 .pin-card {
-  break-inside: avoid;
   margin-bottom: 22px;
   display: block;
   width: 100%;
@@ -210,6 +214,10 @@ body.inner-page.is-scrolled .site-header {
     transform 0.45s var(--ease-editorial),
     box-shadow 0.45s var(--ease-editorial),
     opacity 0.3s ease;
+}
+
+.pin-card--wide {
+  grid-column: span 2;
 }
 
 .pin-card.is-hidden {
@@ -869,7 +877,7 @@ body.inner-page.is-scrolled .site-header {
 
 @media (max-width: 1200px) {
   .pinterest-masonry {
-    column-count: 3;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -885,7 +893,7 @@ body.inner-page.is-scrolled .site-header {
   }
 
   .pinterest-masonry {
-    column-count: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 16px;
   }
 
@@ -902,7 +910,12 @@ body.inner-page.is-scrolled .site-header {
   }
 
   .pinterest-masonry {
-    column-count: 1;
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .pin-card--wide {
+    grid-column: span 1;
   }
 
   .lightbox-nav {
